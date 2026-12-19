@@ -399,8 +399,6 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
         currentPlaylistName = null
         currentPlaylistId = null
         currentQueue = emptyList()
-        sliderPosition = 0f
-        songDuration = 1f
     }
 
     // onSeekStart updates the slider's position

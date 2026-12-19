@@ -20,8 +20,11 @@ import com.example.musique.R
 
 // A nine-patch drawn narrower than its fixed corners renders garbled.
 // Set this to the filled-track drawable's fixed left + right size; raise it if you still
-// see a glitch at the start of a song.
+// see a glitch at the start of a song. The filled bar is never drawn narrower than this.
 private val MinFilledWidth = 12.dp
+
+// One height for the track background, the filled bar and their containers.
+private val TrackHeight = 18.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,22 +60,20 @@ fun PixelSlider(
             val fraction = (sliderState.value - valueRange.start) /
                     (valueRange.endInclusive - valueRange.start)
             Box(
-                modifier = Modifier.fillMaxWidth().height(18.dp),
+                modifier = Modifier.fillMaxWidth().height(TrackHeight),
                 contentAlignment = Alignment.CenterStart
             ) {
-                BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(18.dp)) {
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(TrackHeight)) {
                     val totalWidth = maxWidth
-                    val filledWidth = totalWidth * fraction
+                    val filledWidth = maxOf(totalWidth * fraction, MinFilledWidth)
                     NinePatchImage(
                         drawableRes = trackBgRes,
                         modifier = Modifier.fillMaxSize()
                     )
-                    if (filledWidth >= MinFilledWidth) {
-                        NinePatchImage(
-                            drawableRes = trackFilledRes,
-                            modifier = Modifier.width(filledWidth).height(18.dp)
-                        )
-                    }
+                    NinePatchImage(
+                        drawableRes = trackFilledRes,
+                        modifier = Modifier.width(filledWidth).height(TrackHeight)
+                    )
                 }
             }
         }
