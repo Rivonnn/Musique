@@ -1,5 +1,12 @@
 package com.example.musique.screens.homeScreen
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +54,20 @@ fun HomeScreen(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                CurrentlyPlaying(viewModel = viewModel)
+                AnimatedVisibility(
+                    visible = viewModel.currentSong != null,
+                    enter = expandVertically(tween(250, easing = FastOutSlowInEasing)) + fadeIn(
+                        tween(250)
+                    ),
+                    exit = fadeOut(tween(200)) + shrinkVertically(
+                        tween(
+                            300,
+                            easing = FastOutSlowInEasing
+                        )
+                    )
+                ) {
+                    CurrentlyPlaying(viewModel = viewModel)
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

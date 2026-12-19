@@ -1,5 +1,12 @@
 package com.example.musique.screens.playlistScreen
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -14,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -22,9 +31,9 @@ import androidx.media3.common.Player
 import coil.compose.AsyncImage
 import com.example.musique.MusicViewModel
 import com.example.musique.R
-import com.example.musique.screens.homeScreen.formatSongDuration
 import com.example.musique.model.Playlist
 import com.example.musique.model.Song
+import com.example.musique.screens.homeScreen.formatSongDuration
 import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelSlider
 import com.example.musique.ui.components.PixelTextButton
@@ -49,8 +58,7 @@ fun SongListItem(
             .padding(horizontal = 38.dp)
     ) {
         NinePatchImage(
-            drawableRes = R.drawable.img_connectors,
-            modifier = Modifier.matchParentSize()
+            drawableRes = R.drawable.img_connectors, modifier = Modifier.matchParentSize()
         )
     }
 
@@ -62,30 +70,27 @@ fun SongListItem(
             .combinedClickable(
                 onClick = {
                     val c = viewModel.controller
-                    if (!isCurrent ||
-                        (c?.isPlaying == false && c.playbackState == Player.STATE_ENDED)
-                    ) {
+                    if (!isCurrent || (c?.isPlaying == false && c.playbackState == Player.STATE_ENDED)) {
                         viewModel.playSongs(songs, index, playlist.name, playlist.id)
                     } else {
                         viewModel.togglePlayPause()
                     }
-                },
-                onLongClick = onLongClick
+                }, onLongClick = onLongClick
             )
     ) {
         NinePatchImage(
-            drawableRes = R.drawable.bg_teal_tile,
-            modifier = Modifier.matchParentSize()
+            drawableRes = R.drawable.bg_teal_tile, modifier = Modifier.matchParentSize()
         )
+        // Padding here is constant so the card never changes size when isCurrent flips.
         Column(
             Modifier
                 .fillMaxWidth()
-                .padding(bottom = 6.dp)
+                .padding(bottom = 12.dp)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 4.dp)
+                    .padding(top = 6.dp, start = 16.dp, end = 16.dp)
                     .offset(y = (-3).dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -95,7 +100,11 @@ fun SongListItem(
                         contentDescription = null,
                         modifier = Modifier
                             .size(52.dp)
-                            .border(width = 1.5.dp, color = Color(0xff175546), shape = RoundedCornerShape(16.dp))
+                            .border(
+                                width = 1.5.dp,
+                                color = Color(0xff175546),
+                                shape = RoundedCornerShape(16.dp)
+                            )
                             .clip(RoundedCornerShape(16.dp)),
                         contentScale = ContentScale.Crop
                     )
@@ -106,7 +115,11 @@ fun SongListItem(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(52.dp)
-                            .border(width = 1.5.dp, color = Color(0xff175546), shape = RoundedCornerShape(16.dp))
+                            .border(
+                                width = 1.5.dp,
+                                color = Color(0xff175546),
+                                shape = RoundedCornerShape(16.dp)
+                            )
                             .clip(RoundedCornerShape(16.dp))
                     )
                 }
@@ -137,7 +150,11 @@ fun SongListItem(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.padding(end = 8.dp)
                 ) {
-                    if (isCurrent) {
+                    AnimatedVisibility(
+                        visible = isCurrent,
+                        enter = fadeIn(animationSpec = tween(350)),
+                        exit = fadeOut(animationSpec = tween(350))
+                    ) {
                         Image(
                             painter = painterResource(
                                 if (viewModel.isLooping) R.drawable.ic_loop_active else R.drawable.ic_loop
@@ -145,9 +162,9 @@ fun SongListItem(
                             contentDescription = null,
                             modifier = Modifier
                                 .size(28.dp)
-                                .clickable { viewModel.toggleLoop() }
-                        )
+                                .clickable { viewModel.toggleLoop() })
                     }
+
                     Text(
                         text = formatSongDuration(song.duration),
                         style = MaterialTheme.typography.bodyLarge,
@@ -163,36 +180,41 @@ fun SongListItem(
                         PixelTextButton(
                             modifier = Modifier.size(22.dp),
                             backgroundRes = R.drawable.ic_arrow_up,
-                            onClick = { viewModel.swapSongs(playlist.id, index, index - 1) }
-                        )
+                            onClick = { viewModel.swapSongs(playlist.id, index, index - 1) })
                     }
                     if (!isLast) {
                         PixelTextButton(
                             modifier = Modifier.size(22.dp),
                             backgroundRes = R.drawable.ic_arrow_down,
-                            onClick = { viewModel.swapSongs(playlist.id, index, index + 1) }
-                        )
+                            onClick = { viewModel.swapSongs(playlist.id, index, index + 1) })
                     }
                 }
             }
-            if (isCurrent) {
-                val sliderPosition = viewModel.sliderPosition   // read locally, scoped to this composable only
-                val songDuration = viewModel.songDuration
+
+            AnimatedVisibility(
+                visible = isCurrent,
+                enter = expandVertically(
+                    animationSpec = tween(150, easing = FastOutSlowInEasing)
+                ) + fadeIn(
+                    animationSpec = tween(250, delayMillis = 250)
+                ),
+                exit = fadeOut(tween(150)) + shrinkVertically(
+                    animationSpec = tween(250, easing = FastOutSlowInEasing)
+                )
+            ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 18.dp)
-                        .align(Alignment.CenterHorizontally),
+                        .height(30.dp)
+                        .padding(horizontal = 16.dp)
+                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 ) {
                     PixelSlider(
-                        value = sliderPosition,
+                        value = viewModel.sliderPosition,
                         onValueChange = { viewModel.onSeekStart(it) },
                         onValueChangeFinished = { viewModel.onSeekFinished() },
-                        valueRange = 0f..songDuration,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .offset(y = (-8).dp)
-                            .padding(bottom = 4.dp)
+                        valueRange = 0f..viewModel.songDuration,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }

@@ -1,6 +1,13 @@
 package com.example.musique.screens.playlistScreen
 
 import android.net.Uri
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -154,7 +161,11 @@ fun EditSongDialog(
                     }
                 }
 
-                if (title.isBlank() || artist.isBlank()) {
+                AnimatedVisibility(
+                    visible = title.isBlank() || artist.isBlank(),
+                    enter = expandVertically(tween(200, easing = FastOutSlowInEasing)) + fadeIn(tween(200)),
+                    exit = shrinkVertically(tween(200, easing = FastOutSlowInEasing)) + fadeOut(tween(150))
+                ) {
                     Text(
                         "Title/Artist cannot be empty.",
                         style = MaterialTheme.typography.bodyMedium,
@@ -162,8 +173,8 @@ fun EditSongDialog(
                             .fillMaxWidth()
                             .padding(top = 6.dp),
                         textAlign = TextAlign.Center,
-                        color = if(!imageMode) {Color(0xff175546)}
-                                else { Color(0xff2b2a56)}
+                        color = if (!imageMode) { Color(0xff175546) }
+                        else { Color(0xff2b2a56) }
                     )
                 }
 

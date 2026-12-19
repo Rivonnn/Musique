@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -13,6 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -25,14 +26,20 @@ import com.example.musique.ui.components.PixelSlider
 
 @Composable
 fun CurrentlyPlaying(viewModel: MusicViewModel) {
-
-    val song = viewModel.currentSong ?: return
-    val playlistName = viewModel.currentPlaylistName
+    var song by remember { mutableStateOf(viewModel.currentSong) }
+    var playlistName by remember { mutableStateOf(viewModel.currentPlaylistName) }
+    viewModel.currentSong?.let {
+        song = it
+        playlistName = viewModel.currentPlaylistName
+    }
+    val shownSong = song ?: return
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+            // Flattens the card into one layer so it fades as a single unit
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .combinedClickable(
                 onClick = { viewModel.togglePlayPause() },
                 onLongClick = { viewModel.stopPlayback() }
@@ -50,38 +57,40 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                if (song.imageUri != null) {
+                if (shownSong.imageUri != null) {
                     AsyncImage(
-                        model = song.imageUri,
+                        model = shownSong.imageUri,
                         contentDescription = null,
                         modifier = Modifier
                             .size(52.dp)
-                            .border(width = 2.dp, color = Color(0xff2b2a56), shape = RoundedCornerShape(16.dp))
+                            .border(
+                                width = 2.dp,
+                                color = Color(0xff2b2a56),
+                                shape = RoundedCornerShape(16.dp)
+                            )
                             .clip(RoundedCornerShape(16.dp)),
                         contentScale = ContentScale.Crop,
                     )
-                }
-                else {
+                } else {
                     Image(
                         painter = painterResource(id = R.drawable.ic_music_note_blue),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(48.dp)
+                        modifier = Modifier.size(48.dp)
                     )
                 }
                 Column(
                     modifier = Modifier.weight(1f),
                 ) {
                     Text(
-                        text = song.title,
+                        text = shownSong.title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color(0xff2b2a56),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "Artist: ${song.artist}",
+                        text = "Artist: ${shownSong.artist}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color(0xff223963),
                         maxLines = 1,
@@ -96,7 +105,7 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
                     )
                 }
                 Text(
-                    text = formatSongDuration(song.duration),
+                    text = formatSongDuration(shownSong.duration),
                     color = Color(0xff2b2a56),
                     style = MaterialTheme.typography.bodyLarge,
                 )
