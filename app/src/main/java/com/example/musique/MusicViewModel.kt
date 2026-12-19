@@ -142,6 +142,7 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
                             stopPlayback()
                         }
                     }
+
                     override fun onIsPlayingChanged(isPlayingNow: Boolean) {
                         isPlaying = isPlayingNow
                     }
@@ -193,11 +194,13 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
             dao.insertPlaylist(Playlist(name = name))
         }
     }
+
     fun deletePlaylist(playlist: Playlist) {
         viewModelScope.launch {
             dao.deletePlaylist(playlist)
         }
     }
+
     fun updatePlaylist(playlist: Playlist) {
         if (currentPlaylistId == playlist.id) currentPlaylistName = playlist.name
         viewModelScope.launch { dao.updatePlaylist(playlist) }
@@ -239,7 +242,9 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
                 retriever.setDataSource(context, uri)
                 val title = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
                 val artist = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
-                val durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLong() ?: 0L
+                val durationMs =
+                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                        ?.toLong() ?: 0L
 
                 addSong(
                     Song(
@@ -257,6 +262,7 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+
     // Removes the song from the database. If it is in the playing queue, the
     // player and currentQueue are updated too; if it is the song playing now,
     // playback stops instead.
@@ -273,6 +279,7 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
         }
         viewModelScope.launch { dao.deleteSong(song) }
     }
+
     fun updateSong(song: Song) {
         if (currentSong?.id == song.id) currentSong = song
         val i = currentQueue.indexOfFirst { it.id == song.id }
@@ -333,7 +340,7 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
         val adjustedStart = playable.indexOfFirst { it.id == tappedId }.takeIf { it >= 0 } ?: 0
 
         player.run {
-            setMediaItems(playable.map { buildMediaItem(it,it.uri!!) }, adjustedStart, 0L)
+            setMediaItems(playable.map { buildMediaItem(it, it.uri!!) }, adjustedStart, 0L)
             prepare()
             play()
         }
@@ -361,7 +368,10 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
                         if (song.imageUri != null) {
                             setArtworkUri(song.imageUri)
                         } else {
-                            setArtworkData(defaultArtworkBytes, MediaMetadata.PICTURE_TYPE_FRONT_COVER)
+                            setArtworkData(
+                                defaultArtworkBytes,
+                                MediaMetadata.PICTURE_TYPE_FRONT_COVER
+                            )
                         }
                     }
                     .build()
@@ -409,6 +419,7 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
         isSeeking = true
         sliderPosition = position
     }
+
     fun onSeekFinished() {
         seekTo(sliderPosition.toLong())
         isSeeking = false

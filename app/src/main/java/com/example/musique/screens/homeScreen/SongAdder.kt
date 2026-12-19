@@ -103,7 +103,9 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                             dialog = false
                         },
                         contentPadding = PaddingValues(bottom = 8.dp),
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
                     ) {
                         Text(
                             text = "CREATE PLAYLIST!",

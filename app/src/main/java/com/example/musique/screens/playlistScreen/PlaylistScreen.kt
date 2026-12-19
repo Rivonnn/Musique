@@ -5,27 +5,42 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.musique.MusicViewModel
-import com.example.musique.model.Playlist
-import com.example.musique.ui.components.PixelTextButton
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.R
+import com.example.musique.model.Playlist
 import com.example.musique.model.Song
+import com.example.musique.ui.components.NinePatchImage
+import com.example.musique.ui.components.PixelTextButton
 
 
 @Composable
@@ -53,7 +68,8 @@ fun PlaylistScreen(
                     uri,
                     Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
-            } catch (_: SecurityException) { }
+            } catch (_: SecurityException) {
+            }
             pendingEditSong?.let { song ->
                 viewModel.updateSong(
                     song.copy(
@@ -104,8 +120,11 @@ fun PlaylistScreen(
                 }
                 PixelTextButton(
                     onClick = { viewModel.toggleShuffle() },
-                    backgroundRes = if (viewModel.isShuffled) { R.drawable.bg_blue_tile}
-                        else { R.drawable.bg_teal_tile}
+                    backgroundRes = if (viewModel.isShuffled) {
+                        R.drawable.bg_blue_tile
+                    } else {
+                        R.drawable.bg_teal_tile
+                    }
                 ) {
                     Text(
                         text = "SHUFFLE",
@@ -141,7 +160,7 @@ fun PlaylistScreen(
 
             when {
                 // Nothing has loaded yet.
-                isLoading -> { }
+                isLoading -> {}
 
                 // List is empty, display this.
                 songs.isEmpty() -> {
@@ -162,7 +181,7 @@ fun PlaylistScreen(
 
                 // List has some items, render them.
                 else -> {
-                    LazyColumn (
+                    LazyColumn(
                         contentPadding = PaddingValues(bottom = 64.dp)
                     ) {
                         itemsIndexed(songs, key = { _, song -> song.id }) { index, song ->
@@ -218,7 +237,12 @@ fun PlaylistScreen(
                     },
                     onSave = {
                         if (newTitle.isNotBlank() && newArtist.isNotBlank()) {
-                            viewModel.updateSong(song.copy(title = newTitle.trim(), artist = newArtist.trim()))
+                            viewModel.updateSong(
+                                song.copy(
+                                    title = newTitle.trim(),
+                                    artist = newArtist.trim()
+                                )
+                            )
                             dialogEditId = null
                         }
                     },

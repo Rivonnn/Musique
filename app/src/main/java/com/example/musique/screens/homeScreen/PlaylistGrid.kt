@@ -6,31 +6,45 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.musique.MusicViewModel
-import com.example.musique.model.Playlist
-import androidx.compose.foundation.border
-import androidx.compose.ui.res.painterResource
 import com.example.musique.R
+import com.example.musique.model.Playlist
 import com.example.musique.ui.components.NinePatchImage
 
 fun formatTotalDuration(totalMs: Long): String {
@@ -81,7 +95,8 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                     uri,
                     Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
-            } catch (_: SecurityException) { }
+            } catch (_: SecurityException) {
+            }
             pendingEditPlaylist?.let {
                 viewModel.updatePlaylist(
                     it.copy(name = newName.trim().ifBlank { it.name }, imageUri = uri)
@@ -153,7 +168,11 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                                 model = playlist.imageUri,
                                 contentDescription = null,
                                 modifier = Modifier
-                                    .border(width = 2.dp, color = Color(0xff2b2a56), shape = RoundedCornerShape(16.dp))
+                                    .border(
+                                        width = 2.dp,
+                                        color = Color(0xff2b2a56),
+                                        shape = RoundedCornerShape(16.dp)
+                                    )
                                     .clip(RoundedCornerShape(16.dp)),
                                 contentScale = ContentScale.Crop
                             )
@@ -211,7 +230,8 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
             },
             onRemoveImageClick = {
                 viewModel.updatePlaylist(
-                    playlist.copy(name = newName.trim().ifBlank { playlist.name }, imageUri = null)                )
+                    playlist.copy(name = newName.trim().ifBlank { playlist.name }, imageUri = null)
+                )
                 newImageUri = null
                 editPlaylist = null
             },
@@ -224,7 +244,12 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
             },
             onSave = {
                 if (newName.isNotBlank()) {
-                    viewModel.updatePlaylist(playlist.copy(name = newName.trim(), imageUri = newImageUri))
+                    viewModel.updatePlaylist(
+                        playlist.copy(
+                            name = newName.trim(),
+                            imageUri = newImageUri
+                        )
+                    )
                     editPlaylist = null
                 }
             },

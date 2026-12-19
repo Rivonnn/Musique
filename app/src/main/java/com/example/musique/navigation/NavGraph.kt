@@ -22,12 +22,10 @@ private const val TRANSITION_DURATION = 600
 
 @Composable
 fun AppNavGraph(
-    viewModel: MusicViewModel,
-    navController: NavHostController
+    viewModel: MusicViewModel, navController: NavHostController
 ) {
     NavHost(
-        navController = navController,
-        startDestination = Screen.Splash.route
+        navController = navController, startDestination = Screen.Splash.route
     ) {
         composable(Screen.Splash.route) {
             SplashScreen(
@@ -35,8 +33,7 @@ fun AppNavGraph(
                     navController.navigate(Screen.Home.route) {
                         popUpTo(Screen.Splash.route) { inclusive = true }
                     }
-                }
-            )
+                })
         }
 
         composable(
@@ -55,14 +52,12 @@ fun AppNavGraph(
             },
         ) {
             HomeScreen(
-                viewModel = viewModel,
-                onPlaylistClick = { playlist ->
+                viewModel = viewModel, onPlaylistClick = { playlist ->
                     viewModel.loadSongsForPlaylist(playlist.id)
                     navController.navigate(Screen.Playlist.createRoute(playlist.id)) {
                         launchSingleTop = true
                     }
-                }
-            )
+                })
         }
 
         composable(
@@ -79,8 +74,7 @@ fun AppNavGraph(
                     targetOffsetX = { it },
                     animationSpec = tween(TRANSITION_DURATION, easing = FastOutSlowInEasing)
                 )
-            }
-        ) { backStackEntry ->
+            }) { backStackEntry ->
             val playlistId = backStackEntry.arguments?.getLong("playlistId") ?: return@composable
 
             // Safety net: loads the songs if this screen was restored without a tap
@@ -94,8 +88,7 @@ fun AppNavGraph(
             PlaylistScreen(
                 viewModel = viewModel,
                 playlist = playlist,
-                onBack = { navController.popBackStack() }
-            )
+                onBack = { navController.popBackStack() })
         }
     }
 }

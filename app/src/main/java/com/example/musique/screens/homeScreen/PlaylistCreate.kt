@@ -96,7 +96,9 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
                     value = name,
                     onValueChange = { name = it },
                     label = "Playlist Name",
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 6.dp),
                     onDone = {
                         if (name.isNotBlank()) {
                             viewModel.addPlaylist(name.trim())
@@ -109,8 +111,12 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
 
                 AnimatedVisibility(
                     visible = name.isBlank(),
-                    enter = expandVertically(tween(200, easing = FastOutSlowInEasing)) + fadeIn(tween(200)),
-                    exit = shrinkVertically(tween(200, easing = FastOutSlowInEasing)) + fadeOut(tween(150))
+                    enter = expandVertically(tween(200, easing = FastOutSlowInEasing)) + fadeIn(
+                        tween(200)
+                    ),
+                    exit = shrinkVertically(tween(200, easing = FastOutSlowInEasing)) + fadeOut(
+                        tween(150)
+                    )
                 ) {
                     Text(
                         "Playlist name cannot be empty.",

@@ -12,7 +12,17 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -65,8 +75,11 @@ fun EditPlaylistDialog(
                 Text(
                     "Edit Playlist!",
                     style = MaterialTheme.typography.headlineLarge,
-                    color = if (!imageMode) { Color(0xff175546) }
-                    else { Color(0xff2b2a56) },
+                    color = if (!imageMode) {
+                        Color(0xff175546)
+                    } else {
+                        Color(0xff2b2a56)
+                    },
                     modifier = Modifier.padding(bottom = 8.dp),
                     textAlign = TextAlign.Center
                 )
@@ -89,8 +102,11 @@ fun EditPlaylistDialog(
                                     .fillMaxSize()
                                     .border(
                                         width = 2.dp,
-                                        color = if (!imageMode) { Color(0xff175546) }
-                                        else { Color(0xff2b2a56) },
+                                        color = if (!imageMode) {
+                                            Color(0xff175546)
+                                        } else {
+                                            Color(0xff2b2a56)
+                                        },
                                         shape = RoundedCornerShape(16.dp)
                                     )
                                     .clip(RoundedCornerShape(16.dp))
@@ -107,11 +123,17 @@ fun EditPlaylistDialog(
                                     .fillMaxSize()
                                     .border(
                                         width = 2.dp,
-                                        color = if (!imageMode) Color(0xff175546) else Color(0xff2b2a56),
+                                        color = if (!imageMode) Color(0xff175546) else Color(
+                                            0xff2b2a56
+                                        ),
                                         shape = RoundedCornerShape(16.dp)
                                     )
                                     .clip(RoundedCornerShape(16.dp))
-                                    .background(if (!imageMode) Color(0xff6eb8a8) else Color(0xff00b1d5))
+                                    .background(
+                                        if (!imageMode) Color(0xff6eb8a8) else Color(
+                                            0xff00b1d5
+                                        )
+                                    )
                                     .clickable { imageMode = !imageMode; confirmDelete = false }
                             )
                         }
@@ -131,22 +153,38 @@ fun EditPlaylistDialog(
                             value = name,
                             onValueChange = onNameChange,
                             label = "Playlist Name",
-                            backgroundColor = if (!imageMode) { Color(0xff64BBA8) }
-                            else { Color(0xff01B3D7) },
-                            borderColor = if (!imageMode) { Color(0xff175546) }
-                            else { Color(0xff2b2a56) },
-                            cursorColour = if (!imageMode) { Color(0xff175546) }
-                            else { Color(0xff2b2a56) },
-                            textColor = if (!imageMode) { Color(0xff175546) }
-                            else { Color(0xff2b2a56) }
+                            backgroundColor = if (!imageMode) {
+                                Color(0xff64BBA8)
+                            } else {
+                                Color(0xff01B3D7)
+                            },
+                            borderColor = if (!imageMode) {
+                                Color(0xff175546)
+                            } else {
+                                Color(0xff2b2a56)
+                            },
+                            cursorColour = if (!imageMode) {
+                                Color(0xff175546)
+                            } else {
+                                Color(0xff2b2a56)
+                            },
+                            textColor = if (!imageMode) {
+                                Color(0xff175546)
+                            } else {
+                                Color(0xff2b2a56)
+                            }
                         )
                     }
                 }
 
                 AnimatedVisibility(
                     visible = name.isBlank(),
-                    enter = expandVertically(tween(200, easing = FastOutSlowInEasing)) + fadeIn(tween(200)),
-                    exit = shrinkVertically(tween(200, easing = FastOutSlowInEasing)) + fadeOut(tween(150))
+                    enter = expandVertically(tween(200, easing = FastOutSlowInEasing)) + fadeIn(
+                        tween(200)
+                    ),
+                    exit = shrinkVertically(tween(200, easing = FastOutSlowInEasing)) + fadeOut(
+                        tween(150)
+                    )
                 ) {
                     Text(
                         "Playlist name cannot be empty.",
@@ -155,8 +193,11 @@ fun EditPlaylistDialog(
                             .fillMaxWidth()
                             .padding(top = 4.dp),
                         textAlign = TextAlign.Center,
-                        color = if (!imageMode) { Color(0xff175546) }
-                        else { Color(0xff2b2a56) }
+                        color = if (!imageMode) {
+                            Color(0xff175546)
+                        } else {
+                            Color(0xff2b2a56)
+                        }
                     )
                 }
 
@@ -172,7 +213,9 @@ fun EditPlaylistDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             PixelTextButton(
-                                onClick = { if (confirmDelete) onDelete() else confirmDelete = true },
+                                onClick = {
+                                    if (confirmDelete) onDelete() else confirmDelete = true
+                                },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(1f)

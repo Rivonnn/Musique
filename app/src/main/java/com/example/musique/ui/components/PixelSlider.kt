@@ -60,10 +60,16 @@ fun PixelSlider(
             val fraction = (sliderState.value - valueRange.start) /
                     (valueRange.endInclusive - valueRange.start)
             Box(
-                modifier = Modifier.fillMaxWidth().height(TrackHeight),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(TrackHeight),
                 contentAlignment = Alignment.CenterStart
             ) {
-                BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(TrackHeight)) {
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(TrackHeight)
+                ) {
                     val totalWidth = maxWidth
                     val filledWidth = maxOf(totalWidth * fraction, MinFilledWidth)
                     NinePatchImage(
@@ -72,7 +78,9 @@ fun PixelSlider(
                     )
                     NinePatchImage(
                         drawableRes = trackFilledRes,
-                        modifier = Modifier.width(filledWidth).height(TrackHeight)
+                        modifier = Modifier
+                            .width(filledWidth)
+                            .height(TrackHeight)
                     )
                 }
             }
