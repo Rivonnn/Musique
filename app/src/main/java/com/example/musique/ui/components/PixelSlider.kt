@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.musique.LocalAppTheme
 import com.example.musique.R
 
 // A nine-patch drawn narrower than its fixed corners renders garbled.
@@ -34,10 +35,18 @@ fun PixelSlider(
     modifier: Modifier = Modifier,
     onValueChangeFinished: (() -> Unit)? = null,
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
-    thumbRes: Int = R.drawable.ui_slider_thumb,
-    trackBgRes: Int = R.drawable.ui_slider_bg,
-    trackFilledRes: Int = R.drawable.ui_slider_filled,
+    isAlternate: Boolean = false,
+    thumbRes: Int? = null,
+    trackBgRes: Int? = null,
+    trackFilledRes: Int? = null,
 ) {
+    val theme = LocalAppTheme.current
+    val thumb = thumbRes
+        ?: if (isAlternate) theme.sliderThumbAlternate else theme.sliderThumb
+    val trackBg = trackBgRes
+        ?: if (isAlternate) theme.sliderTrackAlternate else theme.sliderTrack
+    val trackFilled = trackFilledRes
+        ?: if (isAlternate) theme.sliderFilledAlternate else theme.sliderFilled
     Slider(
         value = value,
         onValueChange = onValueChange,
@@ -50,7 +59,7 @@ fun PixelSlider(
                 modifier = Modifier.size(24.dp)
             ) {
                 Image(
-                    painter = painterResource(thumbRes),
+                    painter = painterResource(thumb),
                     contentDescription = null,
                     modifier = Modifier.requiredSize(24.dp)
                 )
@@ -73,11 +82,11 @@ fun PixelSlider(
                     val totalWidth = maxWidth
                     val filledWidth = maxOf(totalWidth * fraction, MinFilledWidth)
                     NinePatchImage(
-                        drawableRes = trackBgRes,
+                        drawableRes = trackBg,
                         modifier = Modifier.fillMaxSize()
                     )
                     NinePatchImage(
-                        drawableRes = trackFilledRes,
+                        drawableRes = trackFilled,
                         modifier = Modifier
                             .width(filledWidth)
                             .height(TrackHeight)

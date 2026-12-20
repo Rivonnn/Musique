@@ -20,38 +20,40 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.example.musique.LocalAppTheme
 
-/**
- * Single-line pixel-style text field: rounded border, flat colored background and a hint
- * when empty. Colors default to the teal palette; the edit dialogs pass the blue palette
- * while the cover image is being edited. If onDone is given, the keyboard's Done key calls it.
- */
 @Composable
 fun PixelTextField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    backgroundColor: Color = Color(0xff64BBA8),
-    borderColor: Color = Color(0xff175546),
-    cursorColour: Color = Color(0xff175546),
-    textColor: Color = Color(0xff175546),
+    backgroundColor: Color? = null,
+    borderColor: Color? = null,
+    cursorColour: Color? = null,
+    textColor: Color? = null,
     onDone: (() -> Unit)? = null,
+    isEditMode: Boolean = false
 ) {
+    val theme = LocalAppTheme.current
+    val bg = backgroundColor ?: if (isEditMode) theme.editAccent1 else theme.accent1
+    val border = borderColor ?: if (isEditMode) theme.editAccent2 else theme.accent2
+    val cursor = cursorColour ?: border
+    val text = textColor ?: border
+
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .border(2.dp, borderColor, RoundedCornerShape(8.dp))
+            .border(2.dp, border, RoundedCornerShape(8.dp))
             .clip(RoundedCornerShape(8.dp))
     ) {
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor),
-            cursorBrush = SolidColor(cursorColour),
+            textStyle = MaterialTheme.typography.bodyMedium.copy(color = text),
+            cursorBrush = SolidColor(cursor),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            // Without onDone, keep the default behavior (Done just hides the keyboard).
             keyboardActions = if (onDone != null) KeyboardActions(onDone = { onDone() })
             else KeyboardActions.Default,
             modifier = Modifier.fillMaxWidth(),
@@ -60,7 +62,7 @@ fun PixelTextField(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 36.dp)
-                        .background(backgroundColor)
+                        .background(bg)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.CenterStart
                 ) {
@@ -68,7 +70,7 @@ fun PixelTextField(
                         Text(
                             text = label,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = textColor.copy(alpha = 0.6f),
+                            color = text.copy(alpha = 0.6f),
                         )
                     }
                     innerTextField()
