@@ -1,0 +1,24 @@
+{
+  "id": "wooden_forest",
+  "name": "Wooden Forest",
+  "colors": {
+    "accent1": "#7d3833",
+    "accent2": "#310e0b",
+    "editAccent1": "#575e74",
+    "editAccent2": "#2e3343"
+  },
+  "assets": {
+    "background": "wooden_forest_background.png",
+    "logo": "wooden_forest_logo.png"
+  },
+  "drawables": {
+    "tile": "wooden_forest_log_tile",
+    "tileAlternate": "wooden_forest_stone_tile",
+    "sliderThumb": "wooden_forest_slider_thumb",
+    "sliderTrack": "wooden_forest_slider_bg",
+    "sliderFilled": "wooden_forest_slider_filled",
+    "sliderThumbAlternate": "wooden_forest_slider_thumb_alt",
+    "sliderTrackAlternate": "wooden_forest_slider_bg_alt",
+    "sliderFilledAlternate": "wooden_forest_slider_filled_alt"
+  }
+}

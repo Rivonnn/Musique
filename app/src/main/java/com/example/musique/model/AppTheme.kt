@@ -1,0 +1,23 @@
+package com.example.musique.model
+
+import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+
+data class AppTheme(
+    val id: String,
+    val accent1: Color,
+    val accent2: Color,
+    val editAccent1: Color,
+    val editAccent2: Color,
+    val background: ImageBitmap,
+    val logo: ImageBitmap,
+    @param:DrawableRes val tile: Int,
+    @param:DrawableRes val tileAlternate: Int,
+    @param:DrawableRes val sliderThumb: Int,
+    @param:DrawableRes val sliderTrack: Int,
+    @param:DrawableRes val sliderFilled: Int,
+    @param:DrawableRes val sliderThumbAlternate: Int,
+    @param:DrawableRes val sliderTrackAlternate: Int,
+    @param:DrawableRes val sliderFilledAlternate: Int,
+)
