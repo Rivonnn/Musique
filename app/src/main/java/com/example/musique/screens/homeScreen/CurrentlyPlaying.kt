@@ -50,10 +50,11 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
             // Flattens the card into one layer so it fades as a single unit
-        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .combinedClickable(
                 onClick = { viewModel.togglePlayPause() },
-                onLongClick = { viewModel.stopPlayback() })) {
+                onLongClick = { viewModel.stopPlayback() })
+    ) {
         NinePatchImage(
             drawableRes = theme.tileAlternate, modifier = Modifier.matchParentSize()
         )

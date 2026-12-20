@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.musique.LocalAppTheme
-import com.example.musique.R
 
 // A nine-patch drawn narrower than its fixed corners renders garbled.
 // Set this to the filled-track drawable's fixed left + right size; raise it if you still

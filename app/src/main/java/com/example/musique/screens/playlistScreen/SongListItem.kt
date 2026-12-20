@@ -40,7 +40,6 @@ import coil.compose.AsyncImage
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
-import com.example.musique.loadTheme
 import com.example.musique.model.Playlist
 import com.example.musique.model.Song
 import com.example.musique.screens.homeScreen.formatSongDuration

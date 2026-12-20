@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
-import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelTextButton
 

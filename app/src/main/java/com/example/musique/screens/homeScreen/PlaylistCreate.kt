@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
@@ -33,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
-import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelTextButton
 import com.example.musique.ui.components.PixelTextField
@@ -58,7 +56,7 @@ fun PlaylistCreate(
             Text(
                 text = "+ PLAYLIST",
                 style = MaterialTheme.typography.headlineMedium,
-                color = theme.accent2 ,
+                color = theme.accent2,
             )
         }
     }
