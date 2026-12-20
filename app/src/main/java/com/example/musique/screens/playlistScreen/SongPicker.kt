@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.ui.components.PixelTextButton
 
@@ -20,7 +21,7 @@ fun SongPicker(
     playlistId: Long,
 ) {
     val context = LocalContext.current
-
+    val theme = LocalAppTheme.current
     val importing = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -33,7 +34,7 @@ fun SongPicker(
         Text(
             text = "ADD",
             style = MaterialTheme.typography.headlineMedium,
-            color = Color(0xff175546),
+            color = theme.accent2,
             modifier = Modifier.offset(y = (-6).dp)
         )
     }

@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
@@ -42,6 +43,7 @@ import com.example.musique.ui.components.PixelTextButton
 
 @Composable
 fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
+    val theme = LocalAppTheme.current
     var dialog by remember { mutableStateOf(false) }
     var selectedPlaylistId by rememberSaveable { mutableStateOf<Long?>(null) }
     var showCreatePlaylist by remember { mutableStateOf(false) }
@@ -63,14 +65,14 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
         PixelTextButton(
             onClick = { dialog = true },
-            backgroundRes = R.drawable.bg_blue_tile,
+            backgroundRes = theme.tile,
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(bottom = 6.dp)
+            contentPadding = PaddingValues(bottom = 10.dp)
         ) {
             Text(
                 text = "+ SONG",
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color(0xff2b2a56),
+                color = theme.accent2,
                 modifier = Modifier.offset(x = (-8).dp)
             )
         }
@@ -83,7 +85,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                     .fillMaxWidth()
             ) {
                 NinePatchImage(
-                    drawableRes = R.drawable.bg_orange_tile,
+                    drawableRes = theme.tile,
                     modifier = Modifier.matchParentSize()
                 )
                 Column(

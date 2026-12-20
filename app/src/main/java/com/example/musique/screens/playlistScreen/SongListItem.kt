@@ -37,8 +37,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import coil.compose.AsyncImage
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
+import com.example.musique.loadTheme
 import com.example.musique.model.Playlist
 import com.example.musique.model.Song
 import com.example.musique.screens.homeScreen.formatSongDuration
@@ -58,6 +60,7 @@ fun SongListItem(
     isCurrent: Boolean,
     onLongClick: () -> Unit,
 ) {
+    val theme = LocalAppTheme.current
     // Connector between song cards
     Box(
         modifier = Modifier
@@ -87,7 +90,7 @@ fun SongListItem(
             )
     ) {
         NinePatchImage(
-            drawableRes = R.drawable.bg_teal_tile, modifier = Modifier.matchParentSize()
+            drawableRes = theme.tile, modifier = Modifier.matchParentSize()
         )
         // Padding here is constant so the card never changes size when isCurrent flips.
         Column(
@@ -140,14 +143,14 @@ fun SongListItem(
                     Text(
                         text = song.title,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color(0xff175546),
+                        color = theme.accent2,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = song.artist,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xff2d6e5e),
+                        color = theme.accent2,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -176,7 +179,7 @@ fun SongListItem(
                     Text(
                         text = formatSongDuration(song.duration),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color(0xff175546),
+                        color = theme.accent2,
                     )
                 }
 
@@ -213,7 +216,7 @@ fun SongListItem(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(30.dp)
+                        .height(32.dp)
                         .padding(horizontal = 16.dp)
                         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 ) {

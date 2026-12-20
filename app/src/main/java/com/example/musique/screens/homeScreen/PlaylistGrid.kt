@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
 import com.example.musique.model.Playlist
@@ -79,6 +80,7 @@ fun formatSongDuration(totalMs: Long): String {
 @Composable
 fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit) {
     val context = LocalContext.current
+    val theme = LocalAppTheme.current
     val playlistsWithStats by viewModel.playlistsWithStats.collectAsState()
 
     var editPlaylist by remember { mutableStateOf<Playlist?>(null) }
@@ -147,7 +149,7 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                     )
             ) {
                 NinePatchImage(
-                    drawableRes = R.drawable.bg_blue_tile,
+                    drawableRes = theme.tile,
                     modifier = Modifier.matchParentSize()
                 )
                 Column(
@@ -170,7 +172,7 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                                 modifier = Modifier
                                     .border(
                                         width = 2.dp,
-                                        color = Color(0xff2b2a56),
+                                        color = theme.accent2,
                                         shape = RoundedCornerShape(16.dp)
                                     )
                                     .clip(RoundedCornerShape(16.dp)),
@@ -188,7 +190,7 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                     Text(
                         text = playlist.name,
                         style = MaterialTheme.typography.headlineSmall,
-                        color = Color(0xff2b2a56),
+                        color = theme.accent2,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center
@@ -202,14 +204,14 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                         Text(
                             text = "$songCount songs",
                             style = MaterialTheme.typography.labelLarge,
-                            color = Color(0xff2b2a56),
+                            color = theme.accent2,
                             textAlign = TextAlign.Center,
                         )
 
                         Text(
                             text = formatTotalDuration(totalMs = totalDuration),
                             style = MaterialTheme.typography.labelLarge,
-                            color = Color(0xff2b2a56),
+                            color = theme.accent2,
                             textAlign = TextAlign.Center,
                         )
                     }

@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
+import com.example.musique.LocalAppTheme
 import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelTextButton
@@ -59,13 +60,14 @@ fun EditSongDialog(
     onSave: () -> Unit,
     imageUri: Uri?
 ) {
+    val theme = LocalAppTheme.current
     var imageMode by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     Dialog(onDismissRequest = onDismiss) {
         Box {
             NinePatchImage(
-                drawableRes = R.drawable.bg_orange_tile,
+                drawableRes = theme.tile,
                 modifier = Modifier.matchParentSize()
             )
             Column(
@@ -77,10 +79,10 @@ fun EditSongDialog(
                 Text(
                     "Edit Song!",
                     style = MaterialTheme.typography.headlineLarge,
-                    color = if (!imageMode) {
-                        Color(0xff175546)
+                    color = if (imageMode) {
+                        theme.editAccent2
                     } else {
-                        Color(0xff2b2a56)
+                        theme.accent2
                     },
                     modifier = Modifier.padding(bottom = 8.dp),
                     textAlign = TextAlign.Center
@@ -151,54 +153,16 @@ fun EditSongDialog(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         PixelTextField(
+                            isEditMode = imageMode,
                             value = title,
                             onValueChange = onTitleChange,
                             label = "Enter Title",
-                            backgroundColor = if (!imageMode) {
-                                Color(0xff64BBA8)
-                            } else {
-                                Color(0xff01B3D7)
-                            },
-                            borderColor = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            },
-                            cursorColour = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            },
-                            textColor = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            }
                         )
                         PixelTextField(
+                            isEditMode = imageMode,
                             value = artist,
                             onValueChange = onArtistChange,
                             label = "Enter Artist",
-                            backgroundColor = if (!imageMode) {
-                                Color(0xff64BBA8)
-                            } else {
-                                Color(0xff01B3D7)
-                            },
-                            borderColor = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            },
-                            cursorColour = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            },
-                            textColor = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            }
                         )
                     }
                 }
@@ -219,11 +183,7 @@ fun EditSongDialog(
                             .fillMaxWidth()
                             .padding(top = 6.dp),
                         textAlign = TextAlign.Center,
-                        color = if (!imageMode) {
-                            Color(0xff175546)
-                        } else {
-                            Color(0xff2b2a56)
-                        }
+                        color = if (imageMode) theme.accent2 else theme.editAccent2
                     )
                 }
 
@@ -250,7 +210,6 @@ fun EditSongDialog(
                                 Text(
                                     text = if (confirmDelete) "Sure?" else "Delete",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff175546),
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
@@ -264,7 +223,6 @@ fun EditSongDialog(
                                 Text(
                                     text = "Save",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff175546),
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
@@ -280,7 +238,7 @@ fun EditSongDialog(
                                     onRemoveImageClick()
                                     imageMode = false
                                 },
-                                backgroundRes = R.drawable.bg_blue_tile,
+                                backgroundRes = theme.tileAlternate,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(1f)
@@ -289,16 +247,17 @@ fun EditSongDialog(
                                 Text(
                                     text = "Remove",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff2b2a56),
+                                    color = theme.editAccent2,
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
                             PixelTextButton(
+                                isEditMode = imageMode,
                                 onClick = {
                                     onAddImageClick()
                                     imageMode = false
                                 },
-                                backgroundRes = R.drawable.bg_blue_tile,
+                                backgroundRes = theme.tileAlternate,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(1f)
@@ -307,7 +266,7 @@ fun EditSongDialog(
                                 Text(
                                     text = "Change",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff2b2a56),
+                                    color = theme.editAccent2,
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }

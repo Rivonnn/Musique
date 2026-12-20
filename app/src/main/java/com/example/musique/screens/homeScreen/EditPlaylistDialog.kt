@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
+import com.example.musique.LocalAppTheme
 import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelTextButton
@@ -57,14 +58,14 @@ fun EditPlaylistDialog(
     onSave: () -> Unit,
     imageUri: Uri?
 ) {
+    val theme = LocalAppTheme.current
     var imageMode by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     Dialog(onDismissRequest = onDismiss) {
         Box {
             NinePatchImage(
-                drawableRes = R.drawable.bg_orange_tile,
-                modifier = Modifier.matchParentSize()
+                drawableRes = theme.tile, modifier = Modifier.matchParentSize()
             )
             Column(
                 modifier = Modifier
@@ -75,11 +76,7 @@ fun EditPlaylistDialog(
                 Text(
                     "Edit Playlist!",
                     style = MaterialTheme.typography.headlineLarge,
-                    color = if (!imageMode) {
-                        Color(0xff175546)
-                    } else {
-                        Color(0xff2b2a56)
-                    },
+                    color = if (!imageMode) theme.accent2 else theme.editAccent2,
                     modifier = Modifier.padding(bottom = 8.dp),
                     textAlign = TextAlign.Center
                 )
@@ -101,13 +98,11 @@ fun EditPlaylistDialog(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .border(
-                                        width = 2.dp,
-                                        color = if (!imageMode) {
-                                            Color(0xff175546)
+                                        width = 2.dp, color = if (!imageMode) {
+                                            theme.accent2
                                         } else {
                                             Color(0xff2b2a56)
-                                        },
-                                        shape = RoundedCornerShape(16.dp)
+                                        }, shape = RoundedCornerShape(16.dp)
                                     )
                                     .clip(RoundedCornerShape(16.dp))
                                     .clickable { imageMode = !imageMode; confirmDelete = false },
@@ -123,7 +118,7 @@ fun EditPlaylistDialog(
                                     .fillMaxSize()
                                     .border(
                                         width = 2.dp,
-                                        color = if (!imageMode) Color(0xff175546) else Color(
+                                        color = if (!imageMode) theme.accent2 else Color(
                                             0xff2b2a56
                                         ),
                                         shape = RoundedCornerShape(16.dp)
@@ -134,8 +129,7 @@ fun EditPlaylistDialog(
                                             0xff00b1d5
                                         )
                                     )
-                                    .clickable { imageMode = !imageMode; confirmDelete = false }
-                            )
+                                    .clickable { imageMode = !imageMode; confirmDelete = false })
                         }
                         Image(
                             painter = painterResource(id = R.drawable.ic_edit_pencil),
@@ -150,29 +144,10 @@ fun EditPlaylistDialog(
                         modifier = Modifier.weight(1f),
                     ) {
                         PixelTextField(
+                            isEditMode = imageMode,
                             value = name,
                             onValueChange = onNameChange,
-                            label = "Playlist Name",
-                            backgroundColor = if (!imageMode) {
-                                Color(0xff64BBA8)
-                            } else {
-                                Color(0xff01B3D7)
-                            },
-                            borderColor = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            },
-                            cursorColour = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            },
-                            textColor = if (!imageMode) {
-                                Color(0xff175546)
-                            } else {
-                                Color(0xff2b2a56)
-                            }
+                            label = "Playlist Name"
                         )
                     }
                 }
@@ -193,11 +168,7 @@ fun EditPlaylistDialog(
                             .fillMaxWidth()
                             .padding(top = 4.dp),
                         textAlign = TextAlign.Center,
-                        color = if (!imageMode) {
-                            Color(0xff175546)
-                        } else {
-                            Color(0xff2b2a56)
-                        }
+                        color = if (imageMode) theme.editAccent2 else theme.accent2
                     )
                 }
 
@@ -213,10 +184,9 @@ fun EditPlaylistDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             PixelTextButton(
-                                onClick = {
+                                isEditMode = imageMode, onClick = {
                                     if (confirmDelete) onDelete() else confirmDelete = true
-                                },
-                                modifier = Modifier
+                                }, modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(1f)
                                     .height(50.dp)
@@ -224,11 +194,11 @@ fun EditPlaylistDialog(
                                 Text(
                                     text = if (confirmDelete) "Sure?" else "Delete",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff175546),
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
                             PixelTextButton(
+                                isEditMode = imageMode,
                                 onClick = onSave,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -238,7 +208,6 @@ fun EditPlaylistDialog(
                                 Text(
                                     text = "Save",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff175546),
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
@@ -250,12 +219,10 @@ fun EditPlaylistDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             PixelTextButton(
-                                onClick = {
+                                isEditMode = imageMode, onClick = {
                                     onRemoveImageClick()
                                     imageMode = false
-                                },
-                                backgroundRes = R.drawable.bg_blue_tile,
-                                modifier = Modifier
+                                }, modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(1f)
                                     .height(50.dp)
@@ -263,17 +230,14 @@ fun EditPlaylistDialog(
                                 Text(
                                     text = "Remove",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff2b2a56),
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
                             PixelTextButton(
-                                onClick = {
+                                isEditMode = imageMode, onClick = {
                                     onAddImageClick()
                                     imageMode = false
-                                },
-                                backgroundRes = R.drawable.bg_blue_tile,
-                                modifier = Modifier
+                                }, modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(1f)
                                     .height(50.dp)
@@ -281,7 +245,6 @@ fun EditPlaylistDialog(
                                 Text(
                                     text = "Change",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = Color(0xff2b2a56),
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }

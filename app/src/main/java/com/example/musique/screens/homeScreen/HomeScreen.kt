@@ -24,6 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
 import com.example.musique.model.Playlist
@@ -38,9 +39,10 @@ fun HomeScreen(
     viewModel: MusicViewModel = viewModel(),
     onPlaylistClick: (Playlist) -> Unit
 ) {
+    val theme = LocalAppTheme.current
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
-            painter = painterResource(id = R.drawable.bg_main),
+            bitmap = theme.background,
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop

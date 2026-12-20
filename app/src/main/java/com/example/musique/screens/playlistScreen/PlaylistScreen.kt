@@ -35,8 +35,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
+import com.example.musique.loadTheme
 import com.example.musique.model.Playlist
 import com.example.musique.model.Song
 import com.example.musique.ui.components.NinePatchImage
@@ -52,7 +54,7 @@ fun PlaylistScreen(
     val context = LocalContext.current
     val songs by viewModel.currentPlaylistSongs.collectAsState()
     val isLoading by viewModel.isLoadingPlaylistSongs.collectAsState()
-
+    val theme = LocalAppTheme.current
     var newTitle by remember { mutableStateOf("") }
     var newArtist by remember { mutableStateOf("") }
     var newImageUri by remember { mutableStateOf<Uri?>(null) }
@@ -93,7 +95,7 @@ fun PlaylistScreen(
         modifier = Modifier.fillMaxSize()
     ) {
         Image(
-            painter = painterResource(id = R.drawable.bg_main),
+            bitmap = theme.background,
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
@@ -114,22 +116,18 @@ fun PlaylistScreen(
                     Text(
                         text = "BACK",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = Color(0xff175546),
+                        color = theme.accent2,
                         modifier = Modifier.offset(y = (-6).dp)
                     )
                 }
                 PixelTextButton(
+                    isEditMode = viewModel.isShuffled,
                     onClick = { viewModel.toggleShuffle() },
-                    backgroundRes = if (viewModel.isShuffled) {
-                        R.drawable.bg_blue_tile
-                    } else {
-                        R.drawable.bg_teal_tile
-                    }
                 ) {
                     Text(
                         text = "SHUFFLE",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = if (viewModel.isShuffled) Color(0xff2b2a56) else Color(0xff175546),
+                        color = if (viewModel.isShuffled) theme.editAccent2 else theme.accent2,
                         modifier = Modifier.offset(y = (-6).dp)
                     )
                 }
@@ -144,12 +142,12 @@ fun PlaylistScreen(
                 contentAlignment = Alignment.Center
             ) {
                 NinePatchImage(
-                    drawableRes = R.drawable.bg_teal_tile,
+                    drawableRes = theme.tile,
                     modifier = Modifier.matchParentSize()
                 )
                 Text(
                     text = playlist.name,
-                    color = Color(0xff175546),
+                    color = theme.accent2,
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.headlineLarge,
                     modifier = Modifier

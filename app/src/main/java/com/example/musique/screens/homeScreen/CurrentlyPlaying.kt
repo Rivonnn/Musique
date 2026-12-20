@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
@@ -43,21 +44,18 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
         playlistName = viewModel.currentPlaylistName
     }
     val shownSong = song ?: return
-
+    val theme = LocalAppTheme.current
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
             // Flattens the card into one layer so it fades as a single unit
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .combinedClickable(
                 onClick = { viewModel.togglePlayPause() },
-                onLongClick = { viewModel.stopPlayback() }
-            )
-    ) {
+                onLongClick = { viewModel.stopPlayback() })) {
         NinePatchImage(
-            drawableRes = R.drawable.bg_blue_tile,
-            modifier = Modifier.matchParentSize()
+            drawableRes = theme.tileAlternate, modifier = Modifier.matchParentSize()
         )
         Column {
             Row(
@@ -95,32 +93,33 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
                     Text(
                         text = shownSong.title,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color(0xff2b2a56),
+                        color = theme.editAccent2,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = "Artist: ${shownSong.artist}",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xff223963),
+                        color = theme.editAccent2,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = "Playlist: $playlistName",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xff223963),
+                        color = theme.editAccent2,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
                 Text(
                     text = formatSongDuration(shownSong.duration),
-                    color = Color(0xff2b2a56),
+                    color = theme.editAccent2,
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }
             PixelSlider(
+                isAlternate = true,
                 value = viewModel.sliderPosition,
                 onValueChange = { viewModel.onSeekStart(it) },
                 onValueChangeFinished = { viewModel.onSeekFinished() },
@@ -128,9 +127,6 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp, bottom = 22.dp, start = 18.dp, end = 18.dp),
-                thumbRes = R.drawable.ui_slider_thumb_active,
-                trackBgRes = R.drawable.ui_slider_bg_active,
-                trackFilledRes = R.drawable.ui_slider_filled_active,
             )
         }
     }

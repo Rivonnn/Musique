@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
@@ -41,6 +43,7 @@ fun PlaylistCreate(
     viewModel: MusicViewModel,
     modifier: Modifier = Modifier,
 ) {
+    val theme = LocalAppTheme.current
     var showDialog by remember { mutableStateOf(false) }
 
     Box(modifier = modifier) {
@@ -48,14 +51,14 @@ fun PlaylistCreate(
             onClick = {
                 showDialog = true
             },
-            backgroundRes = R.drawable.bg_blue_tile,
+            backgroundRes = theme.tile,
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(bottom = 6.dp)
+            contentPadding = PaddingValues(bottom = 10.dp)
         ) {
             Text(
                 text = "+ PLAYLIST",
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color(0xff2b2a56)
+                color = theme.accent2 ,
             )
         }
     }
@@ -69,6 +72,7 @@ fun PlaylistCreate(
 
 @Composable
 fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
+    val theme = LocalAppTheme.current
     var name by remember { mutableStateOf("") }
 
     Dialog(onDismissRequest = {
@@ -76,7 +80,7 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
     }) {
         Box(modifier = Modifier.fillMaxWidth()) {
             NinePatchImage(
-                drawableRes = R.drawable.bg_orange_tile,
+                drawableRes = theme.tile,
                 modifier = Modifier.matchParentSize()
             )
             Column(
