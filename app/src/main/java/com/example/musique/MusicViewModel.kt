@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -237,19 +238,34 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
                 // Grant not persistable, the song plays this session but may not after a restart
             }
 
+            fun getFileName(context: Context, uri: Uri): String? {
+                return context.contentResolver.query(
+                    uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        cursor.getString(0)?.substringBeforeLast('.')
+                    } else null
+                }
+            }
+
             val retriever = MediaMetadataRetriever()
             try {
                 retriever.setDataSource(context, uri)
-                val title = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
-                val artist = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
-                val durationMs =
-                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
-                        ?.toLong() ?: 0L
+
+                val title = retriever
+                    .extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
+                    ?.takeIf { it.isNotBlank() }
+                val artist = retriever
+                    .extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
+                    ?.takeIf { it.isNotBlank() }
+                val durationMs = retriever
+                    .extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                    ?.toLongOrNull() ?: 0L
 
                 addSong(
                     Song(
                         playlistId = playlistId,
-                        title = title ?: "Unknown",
+                        title = title ?: getFileName(context, uri) ?: "Unknown",
                         artist = artist ?: "Unknown",
                         duration = durationMs,
                         uri = uri
