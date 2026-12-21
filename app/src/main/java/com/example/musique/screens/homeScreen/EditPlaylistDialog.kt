@@ -101,7 +101,7 @@ fun EditPlaylistDialog(
                                         width = 2.dp, color = if (!imageMode) {
                                             theme.accent2
                                         } else {
-                                            Color(0xff2b2a56)
+                                            theme.editAccent2
                                         }, shape = RoundedCornerShape(16.dp)
                                     )
                                     .clip(RoundedCornerShape(16.dp))
@@ -111,25 +111,19 @@ fun EditPlaylistDialog(
                         } else {
                             Image(
                                 painter = painterResource(
-                                    id = if (!imageMode) R.drawable.ic_music_note_teal else R.drawable.ic_music_note_blue
+                                    id = if (!imageMode) theme.musicNote else theme.musicNoteAlt
                                 ),
                                 contentDescription = null,
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .border(
                                         width = 2.dp,
-                                        color = if (!imageMode) theme.accent2 else Color(
-                                            0xff2b2a56
-                                        ),
+                                        color = if (!imageMode) theme.accent2 else theme.editAccent2,
                                         shape = RoundedCornerShape(16.dp)
                                     )
                                     .clip(RoundedCornerShape(16.dp))
-                                    .background(
-                                        if (!imageMode) Color(0xff6eb8a8) else Color(
-                                            0xff00b1d5
-                                        )
-                                    )
-                                    .clickable { imageMode = !imageMode; confirmDelete = false })
+                                    .clickable { imageMode = !imageMode; confirmDelete = false }
+                            )
                         }
                         Image(
                             painter = painterResource(id = R.drawable.ic_edit_pencil),

@@ -92,7 +92,7 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
                     "Create Playlist!",
                     style = MaterialTheme.typography.headlineLarge,
                     modifier = Modifier.padding(bottom = 10.dp),
-                    color = Color(0xff175546)
+                    color = theme.accent2
                 )
                 PixelTextField(
                     value = name,
@@ -127,7 +127,7 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
                             .fillMaxWidth()
                             .padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
                         textAlign = TextAlign.Center,
-                        color = Color(0xff175546)
+                        color = theme.accent2
                     )
                 }
 
@@ -148,7 +148,7 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
                         Text(
                             text = "CANCEL",
                             style = MaterialTheme.typography.bodyLarge,
-                            color = Color(0xff175546)
+                            color = theme.accent2
                         )
                     }
                     PixelTextButton(
@@ -167,7 +167,7 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
                         Text(
                             text = "CREATE",
                             style = MaterialTheme.typography.bodyLarge,
-                            color = Color(0xff175546)
+                            color = theme.accent2
                         )
                     }
                 }

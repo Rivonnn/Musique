@@ -96,7 +96,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                     Text(
                         "Add Songs!",
                         style = MaterialTheme.typography.headlineLarge,
-                        color = Color(0xff175546)
+                        color = theme.accent2
                     )
                     PixelTextButton(
                         onClick = {
@@ -110,7 +110,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                     ) {
                         Text(
                             text = "CREATE PLAYLIST!",
-                            color = Color(0xff175546),
+                            color = theme.accent2,
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
@@ -118,7 +118,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                         Text(
                             "Create a playlist first",
                             style = MaterialTheme.typography.bodyLarge,
-                            color = Color(0xff175546),
+                            color = theme.accent2,
                             textAlign = TextAlign.Center,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -137,10 +137,10 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                                         .height(50.dp)
                                         .padding(start = 8.dp, end = 8.dp, bottom = 4.dp),
                                     colors = ButtonDefaults.textButtonColors(
-                                        containerColor = Color(0xff64BBA8),
+                                        containerColor = theme.accent1,
                                     ),
                                     shape = RoundedCornerShape(8.dp),
-                                    border = BorderStroke(2.dp, Color(0xff175546)),
+                                    border = BorderStroke(2.dp, theme.accent2),
                                 ) {
                                     Text(
                                         playlist.name,
@@ -149,7 +149,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                                         textAlign = TextAlign.Center,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
-                                        color = Color(0xff175546),
+                                        color = theme.accent2
                                     )
                                 }
                             }
@@ -157,7 +157,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                         Text(
                             "Select a playlist",
                             style = MaterialTheme.typography.bodyLarge,
-                            color = Color(0xff175546),
+                            color = theme.accent2,
                             modifier = Modifier
                                 .padding(top = 4.dp, bottom = 16.dp)
                                 .fillMaxWidth(),
