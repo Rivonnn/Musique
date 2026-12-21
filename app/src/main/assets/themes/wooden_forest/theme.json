@@ -19,6 +19,12 @@
     "sliderFilled": "wooden_forest_slider_filled",
     "sliderThumbAlternate": "wooden_forest_slider_thumb_alt",
     "sliderTrackAlternate": "wooden_forest_slider_bg_alt",
-    "sliderFilledAlternate": "wooden_forest_slider_filled_alt"
+    "sliderFilledAlternate": "wooden_forest_slider_filled_alt",
+    "arrowUp": "wooden_forest_arrow_up",
+    "arrowDown": "wooden_forest_arrow_down",
+    "musicNote": "wooden_forest_music_note",
+    "musicNoteAlt": "wooden_forest_music_note_alt",
+    "loop": "wooden_forest_loop",
+    "loopAlt": "wooden_forest_loop_alt"
   }
 }

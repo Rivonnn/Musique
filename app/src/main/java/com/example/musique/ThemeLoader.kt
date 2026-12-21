@@ -38,6 +38,10 @@ fun loadTheme(context: Context, id: String): AppTheme {
         editAccent2 = color("editAccent2"),
         background = image(assets.getString("background")),
         logo = image(assets.getString("logo")),
+        arrowUp = drawable("arrowUp"),
+        arrowDown = drawable("arrowDown"),
+        musicNote = drawable("musicNote"),
+        musicNoteAlt = drawable("musicNoteAlt"),
         tile = drawable("tile"),
         tileAlternate = drawable("tileAlternate"),
         sliderThumb = drawable("sliderThumb"),
@@ -45,7 +49,9 @@ fun loadTheme(context: Context, id: String): AppTheme {
         sliderFilled = drawable("sliderFilled"),
         sliderThumbAlternate = drawable("sliderThumbAlternate"),
         sliderTrackAlternate = drawable("sliderTrackAlternate"),
-        sliderFilledAlternate = drawable("sliderFilledAlternate")
+        sliderFilledAlternate = drawable("sliderFilledAlternate"),
+        loop = drawable("loop"),
+        loopAlt = drawable("loopAlt")
     )
 }
 
