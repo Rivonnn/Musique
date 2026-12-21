@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -95,13 +93,12 @@ fun SongListItem(
         Column(
             Modifier
                 .fillMaxWidth()
-                .padding(bottom = 12.dp)
+                .padding(bottom = 20.dp)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp, start = 16.dp, end = 16.dp)
-                    .offset(y = (-3).dp),
+                    .padding(top = 4.dp, start = 16.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (song.imageUri != null) {
@@ -112,7 +109,7 @@ fun SongListItem(
                             .size(52.dp)
                             .border(
                                 width = 1.5.dp,
-                                color = Color(0xff175546),
+                                color = theme.accent2,
                                 shape = RoundedCornerShape(16.dp)
                             )
                             .clip(RoundedCornerShape(16.dp)),
@@ -120,14 +117,14 @@ fun SongListItem(
                     )
                 } else {
                     Image(
-                        painter = painterResource(id = R.drawable.ic_music_note_teal),
+                        painter = painterResource(id = theme.musicNote),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(52.dp)
                             .border(
                                 width = 1.5.dp,
-                                color = Color(0xff175546),
+                                color = theme.accent2,
                                 shape = RoundedCornerShape(16.dp)
                             )
                             .clip(RoundedCornerShape(16.dp))
@@ -167,7 +164,7 @@ fun SongListItem(
                     ) {
                         Image(
                             painter = painterResource(
-                                if (viewModel.isLooping) R.drawable.ic_loop_active else R.drawable.ic_loop
+                                if (viewModel.isLooping) theme.loopAlt else theme.loop
                             ),
                             contentDescription = null,
                             modifier = Modifier
@@ -189,36 +186,32 @@ fun SongListItem(
                     if (index > 0) {
                         PixelTextButton(
                             modifier = Modifier.size(22.dp),
-                            backgroundRes = R.drawable.ic_arrow_up,
+                            backgroundRes = theme.arrowUp,
                             onClick = { viewModel.swapSongs(playlist.id, index, index - 1) })
                     }
                     if (!isLast) {
                         PixelTextButton(
                             modifier = Modifier.size(22.dp),
-                            backgroundRes = R.drawable.ic_arrow_down,
+                            backgroundRes = theme.arrowDown,
                             onClick = { viewModel.swapSongs(playlist.id, index, index + 1) })
                     }
                 }
             }
 
             AnimatedVisibility(
-                visible = isCurrent,
-                enter = expandVertically(
-                    animationSpec = tween(150, easing = FastOutSlowInEasing)
+                visible = isCurrent, enter = expandVertically(
+                    animationSpec = tween(250, easing = FastOutSlowInEasing)
                 ) + fadeIn(
                     animationSpec = tween(250, delayMillis = 250)
-                ),
-                exit = fadeOut(tween(150)) + shrinkVertically(
+                ), exit = fadeOut(tween(250)) + shrinkVertically(
                     animationSpec = tween(250, easing = FastOutSlowInEasing)
                 )
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(32.dp)
                         .padding(horizontal = 16.dp)
-                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                ) {
+                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
                     PixelSlider(
                         value = viewModel.sliderPosition,
                         onValueChange = { viewModel.onSeekStart(it) },
