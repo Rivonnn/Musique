@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
 import com.example.musique.LocalAppTheme
-import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelButton
 import com.example.musique.ui.components.PixelTextField

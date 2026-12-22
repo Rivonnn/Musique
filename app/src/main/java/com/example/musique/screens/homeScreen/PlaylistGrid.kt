@@ -189,7 +189,9 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .size(112.dp)
-                                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                                    .graphicsLayer {
+                                        compositingStrategy = CompositingStrategy.Offscreen
+                                    }
                                     .drawWithContent {
                                         drawContent()
                                         drawRect(

@@ -513,8 +513,10 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
         isLooping = !isLooping
         controller?.repeatMode = if (isLooping) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
     }
+
     var defaultArtworkBytes: ByteArray = byteArrayOf()
 }
+
 // Fallback cover for songs with no image, decoded once and sent as PNG bytes.
 @Composable
 fun getDefaultArtworkBytes(): ByteArray {
