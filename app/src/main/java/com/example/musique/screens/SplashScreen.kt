@@ -24,7 +24,7 @@ fun SplashScreen(onSplashFinished: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize()) {
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
-                .data(R.drawable.bg_musique_loading)
+                .data(R.drawable.splash_screen)
                 .decoderFactory(GifDecoder.Factory())
                 .build(),
             contentDescription = "Loading",
