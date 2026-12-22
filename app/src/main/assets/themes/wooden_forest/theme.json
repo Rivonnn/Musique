@@ -27,6 +27,7 @@
     "loop": "wooden_forest_loop",
     "loopAlt": "wooden_forest_loop_alt",
     "connector": "wooden_forest_connector",
-    "editSymbol": "wooden_forest_edit_symbol"
+    "editSymbol": "wooden_forest_edit_symbol",
+    "settings": "wooden_forest_settings"
   }
 }

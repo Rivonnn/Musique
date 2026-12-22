@@ -27,5 +27,6 @@ data class AppTheme(
     @param:DrawableRes val sliderTrackAlternate: Int,
     @param:DrawableRes val sliderFilledAlternate: Int,
     @param:DrawableRes val connector: Int,
-    @param:DrawableRes val editSymbol: Int
+    @param:DrawableRes val editSymbol: Int,
+    @param:DrawableRes val settings: Int
 )

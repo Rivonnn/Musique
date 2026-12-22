@@ -53,7 +53,8 @@ fun loadTheme(context: Context, id: String): AppTheme {
         loop = drawable("loop"),
         loopAlt = drawable("loopAlt"),
         connector = drawable("connector"),
-        editSymbol = drawable("editSymbol")
+        editSymbol = drawable("editSymbol"),
+        settings = drawable("settings")
     )
 }
 

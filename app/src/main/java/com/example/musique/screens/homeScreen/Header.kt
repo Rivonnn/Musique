@@ -15,9 +15,6 @@ fun MusicAppHeader() {
     Image(
         bitmap = theme.logo,
         contentDescription = "Musique",
-        modifier = Modifier
-            .statusBarsPadding()
-            .padding(start = 16.dp, bottom = 4.dp),
         contentScale = ContentScale.Crop,
     )
 }
