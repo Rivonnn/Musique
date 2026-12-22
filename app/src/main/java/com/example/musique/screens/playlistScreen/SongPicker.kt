@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
-import com.example.musique.ui.components.PixelTextButton
+import com.example.musique.ui.components.PixelButton
 
 @Composable
 fun SongPicker(
@@ -29,7 +29,7 @@ fun SongPicker(
         }
     }
 
-    PixelTextButton(onClick = { importing.launch(arrayOf("audio/*")) }) {
+    PixelButton(onClick = { importing.launch(arrayOf("audio/*")) }) {
         Text(
             text = "ADD",
             style = MaterialTheme.typography.headlineMedium,

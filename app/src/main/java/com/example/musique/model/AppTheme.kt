@@ -26,4 +26,6 @@ data class AppTheme(
     @param:DrawableRes val sliderThumbAlternate: Int,
     @param:DrawableRes val sliderTrackAlternate: Int,
     @param:DrawableRes val sliderFilledAlternate: Int,
+    @param:DrawableRes val connector: Int,
+    @param:DrawableRes val editSymbol: Int
 )

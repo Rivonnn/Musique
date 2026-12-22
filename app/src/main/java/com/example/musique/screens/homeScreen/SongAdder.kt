@@ -29,7 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,7 +37,7 @@ import androidx.compose.ui.window.Dialog
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.ui.components.NinePatchImage
-import com.example.musique.ui.components.PixelTextButton
+import com.example.musique.ui.components.PixelButton
 
 @Composable
 fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
@@ -62,7 +61,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
     }
 
     Box(modifier = modifier) {
-        PixelTextButton(
+        PixelButton(
             onClick = { dialog = true },
             backgroundRes = theme.tile,
             modifier = Modifier.fillMaxWidth(),
@@ -98,7 +97,7 @@ fun SongAdder(viewModel: MusicViewModel, modifier: Modifier = Modifier) {
                         style = MaterialTheme.typography.headlineLarge,
                         color = theme.accent2
                     )
-                    PixelTextButton(
+                    PixelButton(
                         onClick = {
                             showCreatePlaylist = true
                             dialog = false

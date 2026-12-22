@@ -26,14 +26,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.ui.components.NinePatchImage
-import com.example.musique.ui.components.PixelTextButton
+import com.example.musique.ui.components.PixelButton
 import com.example.musique.ui.components.PixelTextField
 
 @Composable
@@ -45,7 +44,7 @@ fun PlaylistCreate(
     var showDialog by remember { mutableStateOf(false) }
 
     Box(modifier = modifier) {
-        PixelTextButton(
+        PixelButton(
             onClick = {
                 showDialog = true
             },
@@ -137,7 +136,7 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
                         .padding(bottom = 12.dp, start = 8.dp, end = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    PixelTextButton(
+                    PixelButton(
                         onClick = onDismiss,
                         contentPadding = PaddingValues(bottom = 8.dp),
                         modifier = Modifier
@@ -151,7 +150,7 @@ fun PlaylistCreateDialog(viewModel: MusicViewModel, onDismiss: () -> Unit) {
                             color = theme.accent2
                         )
                     }
-                    PixelTextButton(
+                    PixelButton(
                         onClick = {
                             if (name.isNotBlank()) {
                                 viewModel.addPlaylist(name.trim())

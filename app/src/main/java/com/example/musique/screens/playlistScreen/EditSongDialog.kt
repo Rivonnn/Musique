@@ -9,7 +9,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -44,7 +42,7 @@ import coil.compose.AsyncImage
 import com.example.musique.LocalAppTheme
 import com.example.musique.R
 import com.example.musique.ui.components.NinePatchImage
-import com.example.musique.ui.components.PixelTextButton
+import com.example.musique.ui.components.PixelButton
 import com.example.musique.ui.components.PixelTextField
 
 @Composable
@@ -135,7 +133,7 @@ fun EditSongDialog(
                             )
                         }
                         Image(
-                            painter = painterResource(id = R.drawable.ic_edit_pencil),
+                            painter = painterResource(id = theme.editSymbol),
                             contentDescription = null,
                             modifier = Modifier
                                 .size(30.dp)
@@ -193,7 +191,7 @@ fun EditSongDialog(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            PixelTextButton(
+                            PixelButton(
                                 onClick = {
                                     if (confirmDelete) onDelete() else confirmDelete = true
                                 },
@@ -208,7 +206,7 @@ fun EditSongDialog(
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
-                            PixelTextButton(
+                            PixelButton(
                                 onClick = onSave,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -228,7 +226,7 @@ fun EditSongDialog(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            PixelTextButton(
+                            PixelButton(
                                 onClick = {
                                     onRemoveImageClick()
                                     imageMode = false
@@ -246,7 +244,7 @@ fun EditSongDialog(
                                     modifier = Modifier.offset(y = (-6).dp)
                                 )
                             }
-                            PixelTextButton(
+                            PixelButton(
                                 isEditMode = imageMode,
                                 onClick = {
                                     onAddImageClick()

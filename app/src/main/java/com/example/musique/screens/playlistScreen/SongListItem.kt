@@ -37,13 +37,12 @@ import androidx.media3.common.Player
 import coil.compose.AsyncImage
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
-import com.example.musique.R
 import com.example.musique.model.Playlist
 import com.example.musique.model.Song
 import com.example.musique.screens.homeScreen.formatSongDuration
 import com.example.musique.ui.components.NinePatchImage
+import com.example.musique.ui.components.PixelButton
 import com.example.musique.ui.components.PixelSlider
-import com.example.musique.ui.components.PixelTextButton
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -62,11 +61,12 @@ fun SongListItem(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(12.dp)
+            .height(13.dp)
             .padding(horizontal = 38.dp)
     ) {
         NinePatchImage(
-            drawableRes = R.drawable.img_connectors, modifier = Modifier.matchParentSize()
+            drawableRes = theme.connector,
+            modifier = Modifier.matchParentSize()
         )
     }
 
@@ -184,13 +184,13 @@ fun SongListItem(
                     modifier = Modifier.height(52.dp)
                 ) {
                     if (index > 0) {
-                        PixelTextButton(
+                        PixelButton(
                             modifier = Modifier.size(22.dp),
                             backgroundRes = theme.arrowUp,
                             onClick = { viewModel.swapSongs(playlist.id, index, index - 1) })
                     }
                     if (!isLast) {
-                        PixelTextButton(
+                        PixelButton(
                             modifier = Modifier.size(22.dp),
                             backgroundRes = theme.arrowDown,
                             onClick = { viewModel.swapSongs(playlist.id, index, index + 1) })

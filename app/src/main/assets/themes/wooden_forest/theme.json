@@ -25,6 +25,8 @@
     "musicNote": "wooden_forest_music_note",
     "musicNoteAlt": "wooden_forest_music_note_alt",
     "loop": "wooden_forest_loop",
-    "loopAlt": "wooden_forest_loop_alt"
+    "loopAlt": "wooden_forest_loop_alt",
+    "connector": "wooden_forest_connector",
+    "editSymbol": "wooden_forest_edit_symbol"
   }
 }

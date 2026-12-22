@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.example.musique.LocalAppTheme
 
 @Composable
-fun PixelTextButton(
+fun PixelButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp),

@@ -39,7 +39,7 @@ import com.example.musique.MusicViewModel
 import com.example.musique.model.Playlist
 import com.example.musique.model.Song
 import com.example.musique.ui.components.NinePatchImage
-import com.example.musique.ui.components.PixelTextButton
+import com.example.musique.ui.components.PixelButton
 
 
 @Composable
@@ -107,7 +107,7 @@ fun PlaylistScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                PixelTextButton(
+                PixelButton(
                     onClick = { onBack() },
                 ) {
                     Text(
@@ -117,7 +117,7 @@ fun PlaylistScreen(
                         modifier = Modifier.offset(y = (-6).dp)
                     )
                 }
-                PixelTextButton(
+                PixelButton(
                     isEditMode = viewModel.isShuffled,
                     onClick = { viewModel.toggleShuffle() },
                 ) {

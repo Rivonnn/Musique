@@ -51,7 +51,9 @@ fun loadTheme(context: Context, id: String): AppTheme {
         sliderTrackAlternate = drawable("sliderTrackAlternate"),
         sliderFilledAlternate = drawable("sliderFilledAlternate"),
         loop = drawable("loop"),
-        loopAlt = drawable("loopAlt")
+        loopAlt = drawable("loopAlt"),
+        connector = drawable("connector"),
+        editSymbol = drawable("editSymbol")
     )
 }
 
