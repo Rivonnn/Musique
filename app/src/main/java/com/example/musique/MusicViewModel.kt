@@ -9,11 +9,14 @@ import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.OpenableColumns
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
@@ -49,7 +52,6 @@ import kotlin.time.Duration.Companion.milliseconds
  *    UI can observe it.
  */
 class MusicViewModel(application: Application) : AndroidViewModel(application) {
-
     // Entry point to all Room queries.
     private val dao = AppDatabase.getDatabase(application).musicDao()
 
@@ -511,14 +513,22 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
         isLooping = !isLooping
         controller?.repeatMode = if (isLooping) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
     }
+    var defaultArtworkBytes: ByteArray = byteArrayOf()
+}
+// Fallback cover for songs with no image, decoded once and sent as PNG bytes.
+@Composable
+fun getDefaultArtworkBytes(): ByteArray {
+    val context = LocalContext.current
+    val musicNote = LocalAppTheme.current.musicNote
 
-    // Fallback cover for songs with no image, decoded once and sent as PNG bytes.
-    private val defaultArtworkBytes: ByteArray by lazy {
+    return remember(musicNote) {
         val bitmap = BitmapFactory.decodeResource(
-            getApplication<Application>().resources,
-            R.drawable.ic_music_note_teal
+            context.resources,
+            musicNote
         )
-        ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            .toByteArray()
+
+        ByteArrayOutputStream().also {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
     }
 }

@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,6 +37,8 @@ class MainActivity : ComponentActivity() {
                         color = Color.Transparent
                     ) {
                         val viewModel: MusicViewModel = viewModel()
+                        val artworkBytes = getDefaultArtworkBytes()
+                        SideEffect { viewModel.defaultArtworkBytes = artworkBytes }
                         val navController = rememberNavController()
                         AppNavGraph(
                             viewModel = viewModel,
