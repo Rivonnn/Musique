@@ -2,18 +2,18 @@
   "id": "deep_ocean",
   "name": "Deep Ocean",
   "colors": {
-    "accent1": "#7d3833",
-    "accent2": "#310e0b",
-    "editAccent1": "#575e74",
-    "editAccent2": "#2e3343"
+    "accent1": "#b8948d",
+    "accent2": "#653f36",
+    "editAccent1": "#267859",
+    "editAccent2": "#093827"
   },
   "assets": {
     "background": "deep_ocean_background.png",
     "logo": "deep_ocean_logo.png"
   },
   "drawables": {
-    "tile": "deep_ocean_log_tile",
-    "tileAlternate": "deep_ocean_stone_tile",
+    "tile": "deep_ocean_tile",
+    "tileAlternate": "deep_ocean_moss_tile",
     "sliderThumb": "deep_ocean_slider_thumb",
     "sliderTrack": "deep_ocean_slider_bg",
     "sliderFilled": "deep_ocean_slider_filled",
