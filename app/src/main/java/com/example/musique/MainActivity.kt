@@ -7,10 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -27,7 +24,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val context = LocalContext.current
-            var themeId by remember { mutableStateOf("wooden_forest") }
+            val viewModel: MusicViewModel = viewModel()
+            val themeId = viewModel.themeId
             val theme = remember(themeId) { loadTheme(context, themeId) }
 
             CompositionLocalProvider(LocalAppTheme provides theme) {
@@ -36,7 +34,6 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize(),
                         color = Color.Transparent
                     ) {
-                        val viewModel: MusicViewModel = viewModel()
                         val artworkBytes = getDefaultArtworkBytes()
                         SideEffect { viewModel.defaultArtworkBytes = artworkBytes }
                         val navController = rememberNavController()

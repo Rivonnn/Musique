@@ -6,4 +6,6 @@ sealed class Screen(val route: String) {
     object Playlist : Screen("playlist/{playlistId}") {
         fun createRoute(playlistId: Long) = "playlist/$playlistId"
     }
+
+    object Settings : Screen("settings")
 }

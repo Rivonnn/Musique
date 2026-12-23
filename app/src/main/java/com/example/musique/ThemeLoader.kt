@@ -54,7 +54,8 @@ fun loadTheme(context: Context, id: String): AppTheme {
         loopAlt = drawable("loopAlt"),
         connector = drawable("connector"),
         editSymbol = drawable("editSymbol"),
-        settings = drawable("settings")
+        settings = drawable("settings"),
+        settingsTitle = drawable("settingsTitle")
     )
 }
 

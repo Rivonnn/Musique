@@ -1,0 +1,34 @@
+{
+  "id": "deep_ocean",
+  "name": "Deep Ocean",
+  "colors": {
+    "accent1": "#7d3833",
+    "accent2": "#310e0b",
+    "editAccent1": "#575e74",
+    "editAccent2": "#2e3343"
+  },
+  "assets": {
+    "background": "deep_ocean_background.png",
+    "logo": "deep_ocean_logo.png"
+  },
+  "drawables": {
+    "tile": "deep_ocean_log_tile",
+    "tileAlternate": "deep_ocean_stone_tile",
+    "sliderThumb": "deep_ocean_slider_thumb",
+    "sliderTrack": "deep_ocean_slider_bg",
+    "sliderFilled": "deep_ocean_slider_filled",
+    "sliderThumbAlternate": "deep_ocean_slider_thumb_alt",
+    "sliderTrackAlternate": "deep_ocean_slider_bg_alt",
+    "sliderFilledAlternate": "deep_ocean_slider_filled_alt",
+    "arrowUp": "deep_ocean_arrow_up",
+    "arrowDown": "deep_ocean_arrow_down",
+    "musicNote": "deep_ocean_music_note",
+    "musicNoteAlt": "deep_ocean_music_note_alt",
+    "loop": "deep_ocean_loop",
+    "loopAlt": "deep_ocean_loop_alt",
+    "connector": "deep_ocean_connector",
+    "editSymbol": "deep_ocean_edit_symbol",
+    "settings": "deep_ocean_settings",
+    "settingsTitle": "deep_ocean_settings_title"
+  }
+}

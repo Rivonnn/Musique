@@ -515,6 +515,17 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     var defaultArtworkBytes: ByteArray = byteArrayOf()
+
+    private val prefs = getApplication<Application>()
+        .getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    var themeId by mutableStateOf(prefs.getString("theme", null) ?: "wooden_forest")
+        private set
+
+    fun selectTheme(id: String) {
+        themeId = id
+        prefs.edit().putString("theme", id).apply()
+    }
 }
 
 // Fallback cover for songs with no image, decoded once and sent as PNG bytes.

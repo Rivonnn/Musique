@@ -36,7 +36,8 @@ import com.example.musique.model.Playlist
 @Composable
 fun HomeScreen(
     viewModel: MusicViewModel = viewModel(),
-    onPlaylistClick: (Playlist) -> Unit
+    onPlaylistClick: (Playlist) -> Unit,
+    onSettingsClick: () -> Unit
 ) {
     val theme = LocalAppTheme.current
     Box(modifier = Modifier.fillMaxSize()) {
@@ -52,13 +53,13 @@ fun HomeScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp)
+                        .padding(start = 16.dp, end = 16.dp, bottom = 4.dp)
                         .statusBarsPadding(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     MusicAppHeader()
-                    SettingsButton()
+                    SettingsButton(onClick = onSettingsClick)
                 }
             }
         ) { innerPadding ->

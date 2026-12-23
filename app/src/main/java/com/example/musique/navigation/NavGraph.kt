@@ -17,6 +17,7 @@ import com.example.musique.MusicViewModel
 import com.example.musique.screens.SplashScreen
 import com.example.musique.screens.homeScreen.HomeScreen
 import com.example.musique.screens.playlistScreen.PlaylistScreen
+import com.example.musique.screens.settingsScreen.SettingsScreen
 
 private const val TRANSITION_DURATION = 600
 
@@ -39,20 +40,26 @@ fun AppNavGraph(
         composable(
             route = Screen.Home.route,
             exitTransition = {
+                val toSettings = targetState.destination.route == Screen.Settings.route
                 slideOutHorizontally(
-                    targetOffsetX = { -it },
+                    targetOffsetX = { if (toSettings) it else -it },
                     animationSpec = tween(TRANSITION_DURATION, easing = FastOutSlowInEasing)
                 )
             },
             popEnterTransition = {
+                val fromSettings = initialState.destination.route == Screen.Settings.route
                 slideInHorizontally(
-                    initialOffsetX = { -it },
+                    initialOffsetX = { if (fromSettings) it else -it },
                     animationSpec = tween(TRANSITION_DURATION, easing = FastOutSlowInEasing)
                 )
-            },
+            }
         ) {
             HomeScreen(
-                viewModel = viewModel, onPlaylistClick = { playlist ->
+                viewModel = viewModel,
+                onSettingsClick = {
+                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
+                },
+                onPlaylistClick = { playlist ->
                     viewModel.loadSongsForPlaylist(playlist.id)
                     navController.navigate(Screen.Playlist.createRoute(playlist.id)) {
                         launchSingleTop = true
@@ -89,6 +96,27 @@ fun AppNavGraph(
                 viewModel = viewModel,
                 playlist = playlist,
                 onBack = { navController.popBackStack() })
+        }
+
+        composable(
+            route = Screen.Settings.route,
+            enterTransition = {
+                slideInHorizontally(
+                    initialOffsetX = { -it },
+                    animationSpec = tween(TRANSITION_DURATION, easing = FastOutSlowInEasing)
+                )
+            },
+            popExitTransition = {
+                slideOutHorizontally(
+                    targetOffsetX = { -it },
+                    animationSpec = tween(TRANSITION_DURATION, easing = FastOutSlowInEasing)
+                )
+            }
+        ) {
+            SettingsScreen(
+                viewModel = viewModel,
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }
