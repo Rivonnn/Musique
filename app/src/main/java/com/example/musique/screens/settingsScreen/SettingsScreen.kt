@@ -42,39 +42,10 @@ fun SettingsScreen(
             contentScale = ContentScale.Crop
         )
         Scaffold(
-            containerColor = Color.Transparent, topBar = {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, bottom = 4.dp)
-                        .statusBarsPadding(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Image(
-                        painter = painterResource(theme.settingsTitle),
-                        contentDescription = "Settings",
-                        modifier = Modifier
-                            .height(64.dp),
-                        contentScale = ContentScale.Fit
-                    )
-                    PixelButton(
-                        onClick = onBack,
-                        backgroundRes = theme.tile,
-                        modifier = Modifier
-                            .width(72.dp)
-                            .padding(top = 4.dp),
-                        contentPadding = PaddingValues(bottom = 12.dp)
-                    ) {
-                        Image(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "Back",
-                            modifier = Modifier.size(44.dp),
-                            colorFilter = ColorFilter.tint(theme.accent2)
-                        )
-                    }
-                }
-            }) { innerPadding ->
+            containerColor = Color.Transparent,
+            topBar = { SettingsTopBar(onBack) }
+        ) {
+            innerPadding ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()
