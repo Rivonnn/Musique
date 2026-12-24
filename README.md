@@ -13,6 +13,7 @@ All the art was made by me :)
 <p>
   <img src="screenshots/one.png" width="250">
   <img src="screenshots/two.png" width="250">
+  <img src="screenshots/three.png" width="250">
 </p>
 
 ## Features
