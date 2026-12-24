@@ -8,6 +8,7 @@
     "editAccent2": "#2e3343"
   },
   "assets": {
+    "splashScreen": "wooden_forest_splash_screen.png",
     "background": "wooden_forest_background.png",
     "logo": "wooden_forest_logo.png"
   },

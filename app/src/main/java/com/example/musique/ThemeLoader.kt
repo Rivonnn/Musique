@@ -38,6 +38,7 @@ fun loadTheme(context: Context, id: String): AppTheme {
         editAccent2 = color("editAccent2"),
         background = image(assets.getString("background")),
         logo = image(assets.getString("logo")),
+        splashScreen = image(assets.getString("splashScreen")),
         arrowUp = drawable("arrowUp"),
         arrowDown = drawable("arrowDown"),
         musicNote = drawable("musicNote"),

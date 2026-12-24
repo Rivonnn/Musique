@@ -8,6 +8,7 @@
     "editAccent2": "#093827"
   },
   "assets": {
+    "splashScreen": "deep_ocean_splash_screen.png",
     "background": "deep_ocean_background.png",
     "logo": "deep_ocean_logo.png"
   },

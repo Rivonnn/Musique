@@ -1,5 +1,6 @@
 package com.example.musique.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -10,24 +11,23 @@ import androidx.compose.ui.platform.LocalContext
 import coil.compose.AsyncImage
 import coil.decode.GifDecoder
 import coil.request.ImageRequest
+import com.example.musique.LocalAppTheme
 import com.example.musique.R
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun SplashScreen(onSplashFinished: () -> Unit) {
+    val theme = LocalAppTheme.current
     LaunchedEffect(Unit) {
         delay(1500L.milliseconds)
         onSplashFinished()
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current)
-                .data(R.drawable.splash_screen)
-                .decoderFactory(GifDecoder.Factory())
-                .build(),
-            contentDescription = "Loading",
+        Image(
+            bitmap = theme.splashScreen,
+            contentDescription = "Splash Screen",
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxSize()
         )

@@ -12,6 +12,7 @@ data class AppTheme(
     val editAccent2: Color,
     val background: ImageBitmap,
     val logo: ImageBitmap,
+    val splashScreen: ImageBitmap,
     @param:DrawableRes val arrowUp: Int,
     @param:DrawableRes val arrowDown: Int,
     @param:DrawableRes val musicNote: Int,
