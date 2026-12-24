@@ -2,51 +2,40 @@
 
 ## What is Musique?
 
-Musique is a local music player which allows you to make playlists,
-reorder your songs and keep a clean structure of your audio files!
-It is meant to be a clean, retro-themed music player!
+Musique is a retro-themed local music player for the audio files you've downloaded.
+Your files stay where they are, and Musique doesn't copy or change them. Playlists and song
+edits are kept inside the app.
 
-Musique never moves or changes your audio files. Any edits you make (titles, artists, pictures) are
-stored inside the app only.
+All the art was made by me :)
+
+## Screenshots
+
+<p>
+  <img src="screenshots/one.png" width="250">
+  <img src="screenshots/two.png" width="250">
+</p>
 
 ## Features
 
-### Playlists!
+- Add songs from your device's storage
+- Edit a song's title, artist and picture
+- Create and edit playlists, with custom pictures
+- See each playlist's song count and total duration
 
-Playlists are created with a name, and a custom picture can be added by editing the playlist
-afterwards.
-Playlists display the total song count as well as the total duration of the playlist.
-Playlists can be shuffled to play their songs in a random order.
+## Themes
 
-### Songs!
-
-Songs from the user's storage can be added to any playlist.
-Title and artist are read from the file's tags (or shown as "Unknown" if missing).
-The title, artist and picture are editable.
-Songs can be reordered in any playlist using the up and down arrow buttons.
-Songs can even be looped with the loop button.
-
-### Playback!
-
-The currently playing song is shown on the home screen with a seek bar.
-Music keeps playing in the background, with controls in the notification.
+Musique currently has 2 themes.
 
 ## Install
 
-1. Go to the [Releases](https://github.com/Rivonnn/Musique/releases/tag/v1.0.0) page and download
-   the latest `.apk` file.
-2. Open the file on your Android device (minSDK = 24, Android 7.0 or newer).
-3. If asked, allow installs from this source, then tap Install.
+Download the latest `.apk` from the
+[Releases](https://github.com/Rivonnn/Musique/releases/latest) page and open it on your device
+(Android 7.0 or newer). Allow installs from this source if asked.
 
-Musique uses the system file picker to add songs, so it does not need storage permission.
+If updating an older version fails, uninstall it first. This removes your playlists and edits, but
+not your audio files.
 
 ## Tech Stack
 
-Musique was built with Android Studio, Kotlin and the Jetpack Compose framework.
-
-- **Jetpack Compose (Material3):** the user interface
-- **Navigation Compose:** moving between the Home and Playlist screens
-- **Room:** stores playlists and songs on the device
-- **Media3 (ExoPlayer and MediaSession):** audio playback, background playback and notification
-  controls
-- **Coil:** loading cover pictures and the animated splash screen
+Built with Android Studio, Kotlin and Jetpack Compose, with Room for storage and Media3 for
+playback.
