@@ -526,6 +526,18 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
         themeId = id
         prefs.edit().putString("theme", id).apply()
     }
+
+    fun onSongClick(songs: List<Song>, index: Int, playlist: Playlist) {
+        val c = controller
+        val isCurrent = songs[index].id == currentSong?.id
+        val hasEnded = c?.isPlaying == false && c.playbackState == Player.STATE_ENDED
+
+        if (!isCurrent || hasEnded) {
+            playSongs(songs, index, playlist.name, playlist.id)
+        } else {
+            togglePlayPause()
+        }
+    }
 }
 
 // Fallback cover for songs with no image, decoded once and sent as PNG bytes.

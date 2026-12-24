@@ -121,7 +121,7 @@ fun PlaylistGrid(viewModel: MusicViewModel, onPlaylistClick: (Playlist) -> Unit)
                 "As Empty as the Abyss...",
                 fontSize = 24.sp,
                 lineHeight = 32.sp,
-                color = Color.Black,
+                color = theme.accent2,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 32.dp)
             )

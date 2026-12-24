@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
+import com.example.musique.model.Song
 import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelSlider
 
@@ -68,42 +69,7 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                if (shownSong.imageUri != null) {
-                    AsyncImage(
-                        model = shownSong.imageUri,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(52.dp)
-                            .border(
-                                width = 2.dp,
-                                color = Color(0xff2b2a56),
-                                shape = RoundedCornerShape(16.dp)
-                            )
-                            .clip(RoundedCornerShape(16.dp)),
-                        contentScale = ContentScale.Crop,
-                    )
-                } else {
-                    Image(
-                        painter = painterResource(id = theme.musicNoteAlt),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                            .drawWithContent {
-                                drawContent()
-                                drawRect(
-                                    brush = Brush.radialGradient(
-                                        0.7f to Color.Black,
-                                        1f to Color.Transparent,
-                                        center = center,
-                                        radius = size.minDimension / 2f
-                                    ),
-                                    blendMode = BlendMode.DstIn
-                                )
-                            }
-                    )
-                }
+                CurrentlyPlayingImage(shownSong)
                 Column(
                     modifier = Modifier.weight(1f),
                 ) {
@@ -146,5 +112,46 @@ fun CurrentlyPlaying(viewModel: MusicViewModel) {
                     .padding(top = 4.dp, bottom = 22.dp, start = 18.dp, end = 18.dp),
             )
         }
+    }
+}
+
+@Composable
+private fun CurrentlyPlayingImage(shownSong: Song) {
+    val theme = LocalAppTheme.current
+    if (shownSong.imageUri != null) {
+        AsyncImage(
+            model = shownSong.imageUri,
+            contentDescription = null,
+            modifier = Modifier
+                .size(52.dp)
+                .border(
+                    width = 2.dp,
+                    color = Color(0xff2b2a56),
+                    shape = RoundedCornerShape(16.dp)
+                )
+                .clip(RoundedCornerShape(16.dp)),
+            contentScale = ContentScale.Crop,
+        )
+    } else {
+        Image(
+            painter = painterResource(id = theme.musicNoteAlt),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(48.dp)
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    drawRect(
+                        brush = Brush.radialGradient(
+                            0.7f to Color.Black,
+                            1f to Color.Transparent,
+                            center = center,
+                            radius = size.minDimension / 2f
+                        ),
+                        blendMode = BlendMode.DstIn
+                    )
+                }
+        )
     }
 }

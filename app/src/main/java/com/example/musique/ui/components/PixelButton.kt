@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
@@ -18,7 +18,7 @@ import com.example.musique.LocalAppTheme
 @Composable
 fun PixelButton(
     modifier: Modifier = Modifier,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp),
     backgroundRes: Int? = null,
     isEditMode: Boolean = false,
@@ -31,8 +31,13 @@ fun PixelButton(
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .height(50.dp)
-            .clickable { onClick() }
+            .heightIn(min = 50.dp)
+            .then(
+                if (onClick != null)
+                    Modifier.clickable(onClick = onClick)
+                else
+                    Modifier
+            )
     ) {
         NinePatchImage(
             drawableRes = tile,

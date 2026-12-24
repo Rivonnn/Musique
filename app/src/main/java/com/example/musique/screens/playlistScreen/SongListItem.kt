@@ -1,5 +1,6 @@
 package com.example.musique.screens.playlistScreen
 
+import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -33,7 +34,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.media3.common.Player
 import coil.compose.AsyncImage
 import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
@@ -44,7 +44,6 @@ import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelButton
 import com.example.musique.ui.components.PixelSlider
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SongListItem(
     viewModel: MusicViewModel,
@@ -56,8 +55,22 @@ fun SongListItem(
     isCurrent: Boolean,
     onLongClick: () -> Unit,
 ) {
+    Connector()
+    SongCard(
+        viewModel = viewModel,
+        song = song,
+        isCurrent = isCurrent,
+        onClick = { viewModel.onSongClick(songs, index, playlist) },
+        onLongClick = onLongClick,
+        onMoveUp = { viewModel.swapSongs(playlist.id, index, index - 1) }.takeIf { index > 0 },
+        onMoveDown = { viewModel.swapSongs(playlist.id, index, index + 1) }.takeIf { !isLast }
+    )
+}
+
+// Connector between song cards
+@Composable
+private fun Connector() {
     val theme = LocalAppTheme.current
-    // Connector between song cards
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -69,22 +82,25 @@ fun SongListItem(
             modifier = Modifier.matchParentSize()
         )
     }
+}
 
-    // Song card
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SongCard(
+    viewModel: MusicViewModel,
+    song: Song,
+    isCurrent: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    onMoveUp: (() -> Unit)?,
+    onMoveDown: (() -> Unit)?
+) {
+    val theme = LocalAppTheme.current
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
-            .combinedClickable(
-                onClick = {
-                    val c = viewModel.controller
-                    if (!isCurrent || (c?.isPlaying == false && c.playbackState == Player.STATE_ENDED)) {
-                        viewModel.playSongs(songs, index, playlist.name, playlist.id)
-                    } else {
-                        viewModel.togglePlayPause()
-                    }
-                }, onLongClick = onLongClick
-            )
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
     ) {
         NinePatchImage(
             drawableRes = theme.tile, modifier = Modifier.matchParentSize()
@@ -101,35 +117,7 @@ fun SongListItem(
                     .padding(top = 4.dp, start = 16.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (song.imageUri != null) {
-                    AsyncImage(
-                        model = song.imageUri,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(52.dp)
-                            .border(
-                                width = 1.5.dp,
-                                color = theme.accent2,
-                                shape = RoundedCornerShape(16.dp)
-                            )
-                            .clip(RoundedCornerShape(16.dp)),
-                        contentScale = ContentScale.Crop
-                    )
-                } else {
-                    Image(
-                        painter = painterResource(id = theme.musicNote),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(52.dp)
-                            .border(
-                                width = 1.5.dp,
-                                color = theme.accent2,
-                                shape = RoundedCornerShape(16.dp)
-                            )
-                            .clip(RoundedCornerShape(16.dp))
-                    )
-                }
+                SongArt(song.imageUri)
 
                 Column(
                     modifier = Modifier
@@ -152,75 +140,135 @@ fun SongListItem(
                     )
                 }
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.padding(end = 8.dp)
-                ) {
-                    AnimatedVisibility(
-                        visible = isCurrent,
-                        enter = fadeIn(animationSpec = tween(350)),
-                        exit = fadeOut(animationSpec = tween(350))
-                    ) {
-                        Image(
-                            painter = painterResource(
-                                if (viewModel.isLooping) theme.loopAlt else theme.loop
-                            ),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clickable { viewModel.toggleLoop() })
-                    }
-
-                    Text(
-                        text = formatSongDuration(song.duration),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = theme.accent2,
-                    )
-                }
-
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-                    modifier = Modifier.height(52.dp)
-                ) {
-                    if (index > 0) {
-                        PixelButton(
-                            modifier = Modifier.size(22.dp),
-                            backgroundRes = theme.arrowUp,
-                            onClick = { viewModel.swapSongs(playlist.id, index, index - 1) })
-                    }
-                    if (!isLast) {
-                        PixelButton(
-                            modifier = Modifier.size(22.dp),
-                            backgroundRes = theme.arrowDown,
-                            onClick = { viewModel.swapSongs(playlist.id, index, index + 1) })
-                    }
-                }
-            }
-
-            AnimatedVisibility(
-                visible = isCurrent, enter = expandVertically(
-                    animationSpec = tween(250, easing = FastOutSlowInEasing)
-                ) + fadeIn(
-                    animationSpec = tween(250, delayMillis = 250)
-                ), exit = fadeOut(tween(250)) + shrinkVertically(
-                    animationSpec = tween(250, easing = FastOutSlowInEasing)
+                LoopAndDuration(
+                    isCurrent = isCurrent,
+                    isLooping = viewModel.isLooping,
+                    duration = formatSongDuration(song.duration),
+                    onToggleLoop = { viewModel.toggleLoop() }
                 )
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-                    PixelSlider(
-                        value = viewModel.sliderPosition,
-                        onValueChange = { viewModel.onSeekStart(it) },
-                        onValueChangeFinished = { viewModel.onSeekFinished() },
-                        valueRange = 0f..viewModel.songDuration,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+
+                ReorderArrows(onMoveUp = onMoveUp, onMoveDown = onMoveDown)
             }
+
+            SeekBar(viewModel = viewModel, visible = isCurrent)
+        }
+    }
+}
+
+@Composable
+private fun SongArt(imageUri: Uri?) {
+    val theme = LocalAppTheme.current
+    val shape = RoundedCornerShape(16.dp)
+    val artModifier = Modifier
+        .size(52.dp)
+        .border(width = 1.5.dp, color = theme.accent2, shape = shape)
+        .clip(shape)
+
+    if (imageUri != null) {
+        AsyncImage(
+            model = imageUri,
+            contentDescription = null,
+            modifier = artModifier,
+            contentScale = ContentScale.Crop
+        )
+    } else {
+        Image(
+            painter = painterResource(id = theme.musicNote),
+            contentDescription = null,
+            modifier = artModifier,
+            contentScale = ContentScale.Crop
+        )
+    }
+}
+
+@Composable
+private fun LoopAndDuration(
+    isCurrent: Boolean,
+    isLooping: Boolean,
+    duration: String,
+    onToggleLoop: () -> Unit
+) {
+    val theme = LocalAppTheme.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.padding(end = 8.dp)
+    ) {
+        AnimatedVisibility(
+            visible = isCurrent,
+            enter = fadeIn(animationSpec = tween(350)),
+            exit = fadeOut(animationSpec = tween(350))
+        ) {
+            Image(
+                painter = painterResource(if (isLooping) theme.loopAlt else theme.loop),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(28.dp)
+                    .clickable { onToggleLoop() }
+            )
+        }
+
+        Text(
+            text = duration,
+            style = MaterialTheme.typography.bodyLarge,
+            color = theme.accent2,
+        )
+    }
+}
+
+@Composable
+private fun ReorderArrows(
+    onMoveUp: (() -> Unit)?,
+    onMoveDown: (() -> Unit)?
+) {
+    val theme = LocalAppTheme.current
+    Column(
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        modifier = Modifier.height(52.dp)
+    ) {
+        if (onMoveUp != null) {
+            PixelButton(
+                modifier = Modifier.size(22.dp),
+                backgroundRes = theme.arrowUp,
+                onClick = onMoveUp
+            )
+        }
+        if (onMoveDown != null) {
+            PixelButton(
+                modifier = Modifier.size(22.dp),
+                backgroundRes = theme.arrowDown,
+                onClick = onMoveDown
+            )
+        }
+    }
+}
+
+@Composable
+private fun SeekBar(viewModel: MusicViewModel, visible: Boolean) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = expandVertically(
+            animationSpec = tween(250, easing = FastOutSlowInEasing)
+        ) + fadeIn(
+            animationSpec = tween(250, delayMillis = 250)
+        ),
+        exit = fadeOut(tween(250)) + shrinkVertically(
+            animationSpec = tween(250, easing = FastOutSlowInEasing)
+        )
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        ) {
+            PixelSlider(
+                value = viewModel.sliderPosition,
+                onValueChange = { viewModel.onSeekStart(it) },
+                onValueChangeFinished = { viewModel.onSeekFinished() },
+                valueRange = 0f..viewModel.songDuration,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }

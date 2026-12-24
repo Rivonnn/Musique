@@ -58,14 +58,13 @@ fun EditSongDialog(
     imageUri: Uri?
 ) {
     val theme = LocalAppTheme.current
-    var imageMode by remember { mutableStateOf(false) }
+    var editMode by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     Dialog(onDismissRequest = onDismiss) {
         Box {
             NinePatchImage(
-                drawableRes = theme.tile,
-                modifier = Modifier.matchParentSize()
+                drawableRes = theme.tile, modifier = Modifier.matchParentSize()
             )
             Column(
                 modifier = Modifier
@@ -76,11 +75,7 @@ fun EditSongDialog(
                 Text(
                     "Edit Song!",
                     style = MaterialTheme.typography.headlineLarge,
-                    color = if (imageMode) {
-                        theme.editAccent2
-                    } else {
-                        theme.accent2
-                    },
+                    color = if (editMode) theme.editAccent2 else theme.accent2,
                     modifier = Modifier.padding(bottom = 8.dp),
                     textAlign = TextAlign.Center
                 )
@@ -92,66 +87,23 @@ fun EditSongDialog(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Box(
-                        modifier = Modifier.size(80.dp),
-                    ) {
-                        if (imageUri != null) {
-                            AsyncImage(
-                                model = imageUri,
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .border(
-                                        width = 2.dp,
-                                        color = if (!imageMode) {
-                                            theme.accent2
-                                        } else {
-                                            theme.editAccent2
-                                        },
-                                        shape = RoundedCornerShape(16.dp)
-                                    )
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .clickable { imageMode = !imageMode; confirmDelete = false },
-                                contentScale = ContentScale.Crop
-                            )
-                        } else {
-                            Image(
-                                painter = painterResource(
-                                    id = if (!imageMode) theme.musicNote else theme.musicNoteAlt
-                                ),
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .border(
-                                        width = 2.dp,
-                                        color = if (!imageMode) theme.accent2 else theme.editAccent2,
-                                        shape = RoundedCornerShape(16.dp)
-                                    )
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .clickable { imageMode = !imageMode; confirmDelete = false }
-                            )
-                        }
-                        Image(
-                            painter = painterResource(id = theme.editSymbol),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(30.dp)
-                                .padding(all = 4.dp)
-                                .align(Alignment.TopStart)
-                        )
-                    }
+                    DialogArt(
+                        imageUri = imageUri, editMode = editMode, onClick = {
+                            editMode = !editMode
+                            confirmDelete = false
+                        })
                     Column(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         PixelTextField(
-                            isEditMode = imageMode,
+                            isEditMode = editMode,
                             value = title,
                             onValueChange = onTitleChange,
                             label = "Enter Title",
                         )
                         PixelTextField(
-                            isEditMode = imageMode,
+                            isEditMode = editMode,
                             value = artist,
                             onValueChange = onArtistChange,
                             label = "Enter Artist",
@@ -159,113 +111,139 @@ fun EditSongDialog(
                     }
                 }
 
-                AnimatedVisibility(
-                    visible = title.isBlank() || artist.isBlank(),
-                    enter = expandVertically(tween(200, easing = FastOutSlowInEasing)) + fadeIn(
-                        tween(200)
-                    ),
-                    exit = shrinkVertically(tween(200, easing = FastOutSlowInEasing)) + fadeOut(
-                        tween(150)
-                    )
-                ) {
-                    Text(
-                        "Title/Artist cannot be empty.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 6.dp),
-                        textAlign = TextAlign.Center,
-                        color = if (imageMode) theme.accent2 else theme.editAccent2
-                    )
-                }
+                EmptyFieldWarning(
+                    visible = title.isBlank() || artist.isBlank(), editMode = editMode
+                )
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 12.dp)
-                ) {
-                    if (!imageMode) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            PixelButton(
-                                onClick = {
-                                    if (confirmDelete) onDelete() else confirmDelete = true
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                                    .height(50.dp)
-                            ) {
-                                Text(
-                                    text = if (confirmDelete) "Sure?" else "Delete",
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    modifier = Modifier.offset(y = (-6).dp)
-                                )
-                            }
-                            PixelButton(
-                                onClick = onSave,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                                    .height(50.dp)
-                            ) {
-                                Text(
-                                    text = "Save",
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    modifier = Modifier.offset(y = (-6).dp)
-                                )
-                            }
-                        }
-                    } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            PixelButton(
-                                onClick = {
-                                    onRemoveImageClick()
-                                    imageMode = false
-                                },
-                                backgroundRes = theme.tileAlternate,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                                    .height(50.dp)
-                            ) {
-                                Text(
-                                    text = "Remove",
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    color = theme.editAccent2,
-                                    modifier = Modifier.offset(y = (-6).dp)
-                                )
-                            }
-                            PixelButton(
-                                isEditMode = imageMode,
-                                onClick = {
-                                    onAddImageClick()
-                                    imageMode = false
-                                },
-                                backgroundRes = theme.tileAlternate,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                                    .height(50.dp)
-                            ) {
-                                Text(
-                                    text = "Change",
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    color = theme.editAccent2,
-                                    modifier = Modifier.offset(y = (-6).dp)
-                                )
-                            }
-                        }
-                    }
-                }
+                DialogActions(editMode = editMode, confirmDelete = confirmDelete, onDeleteClick = {
+                    if (confirmDelete) onDelete() else confirmDelete = true
+                }, onSave = onSave, onRemoveImage = {
+                    onRemoveImageClick()
+                    editMode = false
+                }, onChangeImage = {
+                    onAddImageClick()
+                    editMode = false
+                })
             }
         }
+    }
+}
+
+@Composable
+private fun DialogArt(imageUri: Uri?, editMode: Boolean, onClick: () -> Unit) {
+    val theme = LocalAppTheme.current
+    val shape = RoundedCornerShape(16.dp)
+    val artModifier = Modifier
+        .fillMaxSize()
+        .border(
+            width = 2.dp, color = if (editMode) theme.editAccent2 else theme.accent2, shape = shape
+        )
+        .clip(shape)
+        .clickable(onClick = onClick)
+
+    Box(modifier = Modifier.size(80.dp)) {
+        if (imageUri != null) {
+            AsyncImage(
+                model = imageUri,
+                contentDescription = null,
+                modifier = artModifier,
+                contentScale = ContentScale.Crop
+            )
+        } else {
+            Image(
+                painter = painterResource(
+                    id = if (editMode) theme.musicNoteAlt else theme.musicNote
+                ), contentDescription = null, modifier = artModifier
+            )
+        }
+        Image(
+            painter = painterResource(id = theme.editSymbol),
+            contentDescription = null,
+            modifier = Modifier
+                .size(30.dp)
+                .padding(all = 4.dp)
+                .align(Alignment.TopStart)
+        )
+    }
+}
+
+@Composable
+private fun EmptyFieldWarning(visible: Boolean, editMode: Boolean) {
+    val theme = LocalAppTheme.current
+    AnimatedVisibility(
+        visible = visible,
+        enter = expandVertically(tween(200, easing = FastOutSlowInEasing)) + fadeIn(tween(200)),
+        exit = shrinkVertically(tween(200, easing = FastOutSlowInEasing)) + fadeOut(tween(150))
+    ) {
+        Text(
+            "Title/Artist cannot be empty.",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp),
+            textAlign = TextAlign.Center,
+            color = if (editMode) theme.editAccent2 else theme.accent2
+        )
+    }
+}
+
+@Composable
+private fun DialogActions(
+    editMode: Boolean,
+    confirmDelete: Boolean,
+    onDeleteClick: () -> Unit,
+    onSave: () -> Unit,
+    onRemoveImage: () -> Unit,
+    onChangeImage: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        if (editMode) {
+            DialogButton(
+                "Remove",
+                onRemoveImage,
+                Modifier.weight(1f),
+                isEditMode = true
+            )
+            DialogButton(
+                "Change",
+                onChangeImage,
+                Modifier.weight(1f),
+                isEditMode = true
+            )
+        } else {
+            DialogButton(
+                text = if (confirmDelete) "Sure?" else "Delete",
+                onClick = onDeleteClick,
+                modifier = Modifier.weight(1f)
+            )
+            DialogButton(
+                "Save",
+                onSave,
+                Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun DialogButton(
+    text: String, onClick: () -> Unit, modifier: Modifier = Modifier, isEditMode: Boolean = false
+) {
+    PixelButton(
+        modifier = modifier.height(50.dp),
+        onClick = onClick,
+        isEditMode = isEditMode
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.offset(y = (-6).dp)
+        )
     }
 }
