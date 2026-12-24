@@ -5,16 +5,12 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
@@ -38,7 +34,6 @@ import com.example.musique.LocalAppTheme
 import com.example.musique.MusicViewModel
 import com.example.musique.model.Playlist
 import com.example.musique.model.Song
-import com.example.musique.ui.components.NinePatchImage
 import com.example.musique.ui.components.PixelButton
 
 
@@ -99,60 +94,30 @@ fun PlaylistScreen(
         )
         Column(modifier = Modifier.fillMaxSize()) {
             // Top bar with back button and song picker
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(top = 8.dp, start = 16.dp, end = 16.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                PixelButton(
-                    onClick = { onBack() },
-                ) {
-                    Text(
-                        text = "BACK",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = theme.accent2,
-                        modifier = Modifier.offset(y = (-6).dp)
-                    )
-                }
-                PixelButton(
-                    isEditMode = viewModel.isShuffled,
-                    onClick = { viewModel.toggleShuffle() },
-                ) {
-                    Text(
-                        text = "SHUFFLE",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = if (viewModel.isShuffled) theme.editAccent2 else theme.accent2,
-                        modifier = Modifier.offset(y = (-6).dp)
-                    )
-                }
-                SongPicker(viewModel = viewModel, playlistId = playlist.id)
-            }
-
-            // Playlist name banner
-            Box(
+            PlaylistTopBar(
+                onBack = onBack,
+                isShuffled = viewModel.isShuffled,
+                onToggleShuffle = { viewModel.toggleShuffle() },
+                onSongPicked = { uri -> viewModel.addSongFromUri(context, uri, playlist.id) }
+            )
+            PixelButton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                NinePatchImage(
-                    drawableRes = theme.tile,
-                    modifier = Modifier.matchParentSize()
+                contentPadding = PaddingValues(
+                    start = 20.dp,
+                    end = 20.dp,
+                    top = 4.dp,
+                    bottom = 16.dp
                 )
+            ) {
                 Text(
                     text = playlist.name,
-                    color = theme.accent2,
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.headlineLarge,
-                    modifier = Modifier
-                        .padding(top = 4.dp, bottom = 16.dp)
-                        .fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
-
             when {
                 // Nothing has loaded yet.
                 isLoading -> {}
